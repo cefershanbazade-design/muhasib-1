@@ -208,7 +208,7 @@
     <div class="auth-card">
         <div class="auth-header">
             <h1 id="authAppTitle">📊 Mühasib Pro</h1>
-            <p>Giriş: <b>admin</b> | Şifrə: <b>1963</b></p>
+            <p>Şəxsi İş, Hesabat və Müştəri Planlayıcısı</p>
         </div>
         <div class="auth-tabs">
             <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Daxil Ol</div>
@@ -218,11 +218,11 @@
         <div id="loginForm">
             <div class="form-group">
                 <label>İstifadəçi adı</label>
-                <input type="text" id="loginUser" value="admin">
+                <input type="text" id="loginUser" placeholder="İstifadəçi adınızı yazın">
             </div>
             <div class="form-group">
                 <label>Şifrə</label>
-                <input type="password" id="loginPass" value="1963">
+                <input type="password" id="loginPass" placeholder="Şifrənizi yazın">
             </div>
             <button type="button" onclick="doLogin()" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:15px;">
                 🔐 Səhifəmə Daxil Ol
@@ -399,9 +399,9 @@
 
 <div id="adminPinModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:360px;">
-        <h3 style="margin-top:0; color:var(--primary);">🔒 Admin Girişi (Kod: 1963)</h3>
+        <h3 style="margin-top:0; color:var(--primary);">🔒 Admin Girişi</h3>
         <div class="form-group">
-            <input type="password" id="adminPinInput" placeholder="Admin kodu" style="text-align:center; font-size:18px;">
+            <input type="password" id="adminPinInput" placeholder="Admin kodunu daxil edin" style="text-align:center; font-size:18px;">
         </div>
         <div id="adminPinError" style="color:var(--danger); font-size:13px; margin-bottom:10px; display:none;">❌ Yanlış kod!</div>
         <div style="display:flex; gap:8px;">
@@ -451,7 +451,7 @@
         </div>
         <div class="form-group" style="margin-top:10px;">
             <label>🔑 Yeni Admin Kodu (Dəyişmək üçün)</label>
-            <input type="password" id="cfgNewPin" placeholder="Boş qalsa 1963 qalacaq">
+            <input type="password" id="cfgNewPin" placeholder="Boş buraxsanız mövcud kod qalacaq">
         </div>
         <div class="form-group">
             <label>☁️ Uzaqdan Güncəlləmə Linki (JSON URL)</label>
@@ -532,6 +532,7 @@
         document.getElementById('adminPinInput').value = '';
         document.getElementById('adminPinError').style.display = 'none';
         document.getElementById('adminPinModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
     }
 
     function checkAdminPin() {
