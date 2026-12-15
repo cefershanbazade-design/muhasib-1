@@ -348,10 +348,11 @@ th{text-transform:uppercase;letter-spacing:.06em}
 <div id="taskModal" class="modal">
 <div class="modalbox">
 <div class="modalhead">
-<h2>Yeni iş qeydiyyatı</h2>
+<h2 id="taskModalTitle">Yeni iş qeydiyyatı</h2>
 <button class="btn soft small" onclick="closeModal('taskModal')">✕</button>
 </div>
-<form onsubmit="createTask(event)">
+<form onsubmit="saveTask(event)">
+<input type="hidden" id="editTaskId">
 <div class="formgrid">
 <div class="field span2">
 <label>MÜŞTƏRİ / ŞİRKƏT *</label>
@@ -398,7 +399,7 @@ th{text-transform:uppercase;letter-spacing:.06em}
 <p class="muted" style="font-size:11px">Qeyd edən istifadəçi sistem tərəfindən avtomatik müəyyən edilir. İşi sonradan istənilən əməkdaş öz üzərinə götürə bilər.</p>
 <div style="display:flex;justify-content:flex-end;gap:8px">
 <button type="button" class="btn soft" onclick="closeModal('taskModal')">Ləğv et</button>
-<button class="btn primary">İşi ortaq siyahıya əlavə et</button>
+<button class="btn primary" id="taskSubmit">İşi ortaq siyahıya əlavə et</button>
 </div>
 </form>
 </div>
@@ -528,7 +529,7 @@ $('auth').classList.remove('hidden');
 
 async function loadAll(){
 const [t,c,a]=await Promise.all([
-sb.from('tasks').select('*,creator:profiles!tasks_created_by_fkey(full_name),assignee:profiles!tasks_assigned_to_fkey(full_name),finisher:profiles!tasks_completed_by_fkey(full_name)').order('created_at',{ascending:false}),
+sb.from('tasks').select('*,creator:profiles!tasks_created_by_fkey(full_name),assignee:profiles!tasks_assigned_to_fkey(full_name),finisher:profiles!tasks_completed_by_fkey(full_name),last_editor:profiles!tasks_last_edited_by_fkey(full_name)').order('created_at',{ascending:false}),
 sb.from('clients').select('*,creator:profiles!clients_created_by_fkey(full_name)').order('name'),
 sb.from('activity_log').select('*,actor:profiles!activity_log_actor_id_fkey(full_name)').order('created_at',{ascending:false}).limit(100)
 ]);
@@ -563,32 +564,50 @@ if(p==='activity')renderActivity();
 
 function closeModal(id){$(id).classList.remove('open')}
 
-function openTask(){
-$('tClient').value=$('tVoen').value=$('tTitle').value=$('tDetails').value='';
-$('tDue').value='';
+function openTask(task=null){
+const form=$('taskModal').querySelector('form');
+form.reset();
+$('editTaskId').value=task?.id||'';
+$('taskModalTitle').textContent=task?'İşə düzəliş et':'Yeni iş qeydiyyatı';
+$('taskSubmit').textContent=task?'Dəyişiklikləri yadda saxla':'İşi ortaq siyahıya əlavə et';
+$('tClient').value=task?.client_name||'';
+$('tVoen').value=task?.voen||'';
+$('tTitle').value=task?.title||'';
+$('tDetails').value=task?.details||'';
+$('tCategory').value=task?.category||'Vergi bəyannaməsi';
+$('tPriority').value=task?.priority||'medium';
+$('tDue').value=task?.due_at?new Date(task.due_at).toISOString().slice(0,16):'';
 $('taskModal').classList.add('open');
 $('clientNames').innerHTML=clients.map(c=>`<option value="${esc(c.name)}">`).join('');
 }
 
-async function createTask(e){
+async function saveTask(e){
 e.preventDefault();
 const due=$('tDue').value||null;
 const voen=$('tVoen').value.trim();
 if(voen&&!/^\d{10}$/.test(voen))return toast('VÖEN 10 rəqəm olmalıdır');
 const payload={
-created_by:user.id,
-client_name:$('tClient').value.trim(),
-voen:voen||null,
-category:$('tCategory').value,
-title:$('tTitle').value.trim(),
-due_at:due?new Date(due).toISOString():null,
-priority:$('tPriority').value,
-details:$('tDetails').value.trim()||null
+ p_client_name:$('tClient').value.trim(),p_voen:voen||null,
+ p_category:$('tCategory').value,p_title:$('tTitle').value.trim(),
+ p_due_at:due?new Date(due).toISOString():null,
+ p_priority:$('tPriority').value,p_details:$('tDetails').value.trim()||null
 };
-const {error}=await sb.from('tasks').insert(payload);
-if(error)return toast(error.message);
+const editId=$('editTaskId').value;
+if(editId){
+ const {error}=await sb.rpc('edit_task',{p_task_id:editId,...payload});
+ if(error)return toast(error.message);
+ toast('Dəyişikliklər yadda saxlanıldı');
+}else{
+ const {error}=await sb.from('tasks').insert({
+  created_by:user.id,client_name:payload.p_client_name,voen:payload.p_voen,
+  category:payload.p_category,title:payload.p_title,due_at:payload.p_due_at,
+  priority:payload.p_priority,details:payload.p_details
+ });
+ if(error)return toast(error.message);
+ toast('İş ortaq siyahıya əlavə edildi');
+}
 closeModal('taskModal');
-toast('İş ortaq siyahıya əlavə edildi');
+await loadAll();
 }
 
 async function claimTask(id){
@@ -641,13 +660,14 @@ ${overdue?'<span class="pill red">Gecikib</span>':''}
 <span>🏢 ${esc(t.client_name)}</span>
 ${t.voen?`<span>VÖEN: ${esc(t.voen)}</span>`:''}
 <span>✍ Qeyd edən: <b>${esc(t.creator?.full_name||'—')}</b></span>
+${t.last_editor?`<span>✎ Dəyişiklik edən: <b>${esc(t.last_editor.full_name)}</b></span>`:''}
 ${t.assignee?`<span>👤 İcra edən: <b>${esc(t.assignee.full_name)}</b></span>`:''}
 ${t.due_at?`<span>◷ ${new Date(t.due_at).toLocaleString('az-AZ')}</span>`:''}
 ${t.completed_at?`<span>✓ ${new Date(t.completed_at).toLocaleString('az-AZ')}</span>`:''}
 </div>
 ${t.details?`<div class="desc">${esc(t.details)}</div>`:''}
 ${t.completion_note?`<div class="desc"><b>İcra qeydi:</b> ${esc(t.completion_note)}</div>`:''}
-<div class="taskactions">${action}</div>
+<div class="taskactions"><button class="btn soft small" onclick="openTask(tasks.find(x=>x.id==='${t.id}'))">✎ Düzəliş et</button>${action}</div>
 </article>`;
 }
 
