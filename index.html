@@ -3,34 +3,45 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Qeydlər - Şəxsi və İş</title>
+ <title>Mənim Qeydlərim - Şəxsi və İş</title>
  <style>
  :root {
- --bg: #f4f6f9;
+ --bg: #f8fafc;
  --card: #ffffff;
- --text: #1e293b;
+ --text: #0f172a;
  --muted: #64748b;
- --primary: #2563eb;
- --primary-hover: #1d4ed8;
+ --primary: #4f46e5;
+ --primary-hover: #4338ca;
+ --primary-light: #eef2ff;
  --border: #e2e8f0;
- --personal-bg: #dbeafe;
- --personal-text: #1e40af;
+ --personal-bg: #e0f2fe;
+ --personal-text: #0369a1;
  --work-bg: #fef3c7;
- --work-text: #92400e;
- --danger: #dc2626;
+ --work-text: #b45309;
+ --danger: #ef4444;
+ --danger-bg: #fee2e2;
+ --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+ --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+ --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
  }
  body.dark {
- --bg: #0f172a;
+ --bg: #0b1120;
  --card: #1e293b;
- --text: #f1f5f9;
+ --text: #f8fafc;
  --muted: #94a3b8;
- --primary: #3b82f6;
- --primary-hover: #2563eb;
+ --primary: #6366f1;
+ --primary-hover: #818cf8;
+ --primary-light: rgba(99, 102, 241, 0.15);
  --border: #334155;
- --personal-bg: #1e3a8a;
- --personal-text: #93c5fd;
- --work-bg: #78350f;
- --work-text: #fcd34d;
+ --personal-bg: rgba(14, 165, 233, 0.15);
+ --personal-text: #38bdf8;
+ --work-bg: rgba(245, 158, 11, 0.15);
+ --work-text: #fbbf24;
+ --danger: #f87171;
+ --danger-bg: rgba(239, 68, 68, 0.15);
+ --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+ --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+ --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
  }
  * {
  box-sizing: border-box;
@@ -38,39 +49,53 @@
  padding: 0;
  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
  }
+•
+•
+•
+•
  body {
  background-color: var(--bg);
  color: var(--text);
  min-height: 100vh;
- padding: 20px;
- transition: background-color 0.2s, color 0.2s;
+ padding: 24px 16px;
+ transition: background-color 0.25s ease, color 0.25s ease;
  }
  /* Parolla Giriş Ekranı */
  #login-screen {
- max-width: 380px;
- margin: 80px auto;
+ max-width: 400px;
+ margin: 90px auto;
  background: var(--card);
- padding: 32px 24px;
- border-radius: 16px;
-•
-•
-•
-•
- box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+ padding: 40px 32px;
+ border-radius: 20px;
+ box-shadow: var(--shadow-lg);
  border: 1px solid var(--border);
  text-align: center;
+ }
+ .login-icon {
+ width: 52px;
+ height: 52px;
+ background: var(--primary-light);
+ color: var(--primary);
+ border-radius: 14px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ margin: 0 auto 18px;
  }
  #login-screen h2 {
  margin-bottom: 8px;
  font-size: 22px;
+ font-weight: 700;
+ letter-spacing: -0.02em;
  }
  #login-screen p {
  color: var(--muted);
  font-size: 14px;
- margin-bottom: 20px;
+ margin-bottom: 24px;
+ line-height: 1.5;
  }
  .input-group {
- margin-bottom: 14px;
+ margin-bottom: 16px;
  text-align: left;
  }
  input[type="text"],
@@ -78,44 +103,60 @@
  select,
  textarea {
  width: 100%;
- padding: 11px 14px;
+ padding: 12px 14px;
  border: 1px solid var(--border);
- border-radius: 10px;
+ border-radius: 12px;
  background: var(--bg);
  color: var(--text);
  font-size: 14px;
  outline: none;
+ transition: all 0.2s ease;
  }
  input:focus, select:focus, textarea:focus {
  border-color: var(--primary);
+ background: var(--card);
+ box-shadow: 0 0 0 3px var(--primary-light);
  }
  button {
  cursor: pointer;
  border: none;
- border-radius: 10px;
- padding: 10px 16px;
+ border-radius: 12px;
+ padding: 11px 16px;
  font-size: 14px;
  font-weight: 600;
- transition: 0.2s;
+ transition: all 0.2s ease;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
  }
  .btn-primary {
  background: var(--primary);
  color: #fff;
  width: 100%;
+ box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25);
  }
  .btn-primary:hover {
  background: var(--primary-hover);
+ transform: translateY(-1px);
+ box-shadow: 0 4px 8px rgba(79, 70, 229, 0.3);
+ }
+ .btn-primary:active {
+ transform: translateY(0);
  }
  .error-msg {
  color: var(--danger);
+ background: var(--danger-bg);
+ padding: 8px 12px;
+ border-radius: 8px;
  font-size: 13px;
- margin-top: 10px;
+ margin-top: 14px;
  display: none;
  }
  /* Əsas Tətbiq Konteyneri */
  #app-screen {
  display: none;
- max-width: 960px;
+ max-width: 980px;
  margin: 0 auto;
  }
  header {
@@ -123,12 +164,39 @@
  flex-wrap: wrap;
  justify-content: space-between;
  align-items: center;
- gap: 12px;
+ gap: 16px;
  background: var(--card);
- padding: 16px 20px;
- border-radius: 14px;
+ padding: 20px 24px;
+ border-radius: 18px;
  border: 1px solid var(--border);
- margin-bottom: 20px;
+ box-shadow: var(--shadow-sm);
+ margin-bottom: 24px;
+ }
+ .brand-title {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ }
+ .brand-badge {
+ width: 40px;
+ height: 40px;
+ border-radius: 12px;
+ background: var(--primary-light);
+ color: var(--primary);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+ header h2 {
+ font-size: 20px;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ }
+ header small {
+ color: var(--muted);
+ font-size: 13px;
+ display: block;
+ margin-top: 2px;
  }
  .header-actions {
  display: flex;
@@ -139,53 +207,89 @@
  background: var(--bg);
  color: var(--text);
  border: 1px solid var(--border);
+ padding: 9px 14px;
+ font-size: 13px;
  }
  .btn-secondary:hover {
  border-color: var(--primary);
+ color: var(--primary);
+ background: var(--card);
  }
  /* Yeni Qeyd Forması */
  .note-form {
  background: var(--card);
- padding: 20px;
- border-radius: 14px;
+ padding: 24px;
+ border-radius: 18px;
  border: 1px solid var(--border);
- margin-bottom: 20px;
+ box-shadow: var(--shadow-md);
+ margin-bottom: 28px;
  }
  .form-row {
  display: flex;
  gap: 12px;
- margin-bottom: 12px;
+ margin-bottom: 14px;
  flex-wrap: wrap;
  }
  .form-row > input {
- flex: 2;
- min-width: 200px;
+ flex: 2.5;
+ min-width: 220px;
+ font-weight: 500;
  }
  .form-row > select {
  flex: 1;
- min-width: 140px;
+ min-width: 150px;
+ cursor: pointer;
  }
  textarea {
  resize: vertical;
- min-height: 95px;
- margin-bottom: 12px;
+ min-height: 105px;
+ margin-bottom: 14px;
+ line-height: 1.6;
  }
  .file-upload-box {
  display: flex;
  align-items: center;
  justify-content: space-between;
  flex-wrap: wrap;
- gap: 10px;
- padding: 10px 14px;
- border: 1px dashed var(--border);
- border-radius: 10px;
- margin-bottom: 14px;
+ gap: 12px;
+ padding: 12px 16px;
+ border: 1.5px dashed var(--border);
+ border-radius: 12px;
+ margin-bottom: 16px;
  background: var(--bg);
+ transition: border-color 0.2s;
+ }
+ .file-upload-box:hover {
+ border-color: var(--primary);
  }
  .file-upload-box label {
  font-size: 13px;
+ font-weight: 500;
  color: var(--muted);
  cursor: pointer;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+ input[type="file"] {
+ font-size: 13px;
+ color: var(--muted);
+ }
+ input[type="file"]::file-selector-button {
+ background: var(--card);
+ color: var(--text);
+ border: 1px solid var(--border);
+ padding: 6px 12px;
+ border-radius: 8px;
+ font-size: 12px;
+ font-weight: 600;
+ cursor: pointer;
+ margin-right: 10px;
+ transition: 0.2s;
+ }
+ input[type="file"]::file-selector-button:hover {
+ border-color: var(--primary);
+ color: var(--primary);
  }
  /* Filtr və Axtarış Paneli */
  .toolbar {
@@ -193,60 +297,93 @@
  justify-content: space-between;
  align-items: center;
  flex-wrap: wrap;
- gap: 12px;
- margin-bottom: 18px;
+ gap: 14px;
+ margin-bottom: 20px;
  }
  .tabs {
  display: flex;
- gap: 8px;
+ gap: 6px;
+ background: var(--card);
+ padding: 5px;
+ border-radius: 14px;
+ border: 1px solid var(--border);
+ box-shadow: var(--shadow-sm);
  }
  .tab-btn {
- background: var(--card);
+ background: transparent;
+ color: var(--muted);
+ padding: 7px 16px;
+ border-radius: 10px;
+ font-size: 13px;
+ }
+ .tab-btn:hover {
  color: var(--text);
- border: 1px solid var(--border);
- padding: 8px 14px;
  }
  .tab-btn.active {
  background: var(--primary);
  color: #fff;
- border-color: var(--primary);
+ box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+ }
+ .search-wrapper {
+ position: relative;
+ max-width: 300px;
+ width: 100%;
+ }
+ .search-wrapper svg {
+ position: absolute;
+ left: 13px;
+ top: 50%;
+ transform: translateY(-50%);
+ color: var(--muted);
+ pointer-events: none;
  }
  .search-box {
- max-width: 280px;
- width: 100%;
+ padding-left: 38px !important;
+ background: var(--card) !important;
+ box-shadow: var(--shadow-sm);
  }
  /* Qeydlər Siyahısı */
  .notes-grid {
  display: grid;
- grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
- gap: 16px;
+ grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+ gap: 18px;
  }
  .note-card {
  background: var(--card);
  border: 1px solid var(--border);
- border-radius: 14px;
- padding: 16px;
+ border-radius: 16px;
+ padding: 20px;
  display: flex;
  flex-direction: column;
  justify-content: space-between;
- box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+ box-shadow: var(--shadow-sm);
+ transition: all 0.2s ease;
+ }
+ .note-card:hover {
+ transform: translateY(-3px);
+ box-shadow: var(--shadow-md);
+ border-color: #cbd5e1;
+ }
+ body.dark .note-card:hover {
+ border-color: #475569;
  }
  .note-card.pinned {
- border: 2px solid var(--primary);
+ border: 1.5px solid var(--primary);
+ background: linear-gradient(to bottom right, var(--card), var(--primary-light));
  }
  .note-header {
  display: flex;
  justify-content: space-between;
- align-items: flex-start;
+ align-items: center;
  gap: 8px;
- margin-bottom: 10px;
+ margin-bottom: 14px;
  }
  .badge {
  font-size: 11px;
- font-weight: 700;
+ font-weight: 600;
  padding: 4px 10px;
- border-radius: 999px;
- text-transform: uppercase;
+ border-radius: 8px;
+ letter-spacing: 0.02em;
  }
  .badge.personal {
  background: var(--personal-bg);
@@ -259,43 +396,51 @@
  .note-title {
  font-size: 16px;
  font-weight: 700;
- margin-bottom: 6px;
+ margin-bottom: 8px;
+ line-height: 1.4;
+ color: var(--text);
  }
  .note-body {
  font-size: 14px;
  color: var(--muted);
  white-space: pre-wrap;
- line-height: 1.5;
- margin-bottom: 12px;
+ line-height: 1.6;
+ margin-bottom: 16px;
  }
  .note-attachment {
- margin-bottom: 12px;
+ margin-bottom: 14px;
  }
  .note-attachment img {
  width: 100%;
- max-height: 180px;
+ max-height: 190px;
  object-fit: cover;
- border-radius: 8px;
+ border-radius: 10px;
  border: 1px solid var(--border);
  }
  .file-chip {
  display: inline-flex;
  align-items: center;
- gap: 6px;
+ gap: 8px;
  background: var(--bg);
  border: 1px solid var(--border);
- padding: 6px 10px;
- border-radius: 8px;
+ padding: 8px 12px;
+ border-radius: 10px;
  font-size: 12px;
+ font-weight: 500;
  color: var(--primary);
  text-decoration: none;
+ transition: 0.2s;
+ }
+ .file-chip:hover {
+ border-color: var(--primary);
+ background: var(--primary-light);
  }
  .note-footer {
  display: flex;
  justify-content: space-between;
  align-items: center;
  border-top: 1px solid var(--border);
- padding-top: 10px;
+ padding-top: 12px;
  font-size: 12px;
  color: var(--muted);
  }
@@ -304,21 +449,57 @@
  gap: 6px;
  }
  .icon-btn {
- padding: 5px 8px;
- font-size: 12px;
+ padding: 6px 8px;
+ border-radius: 8px;
  background: var(--bg);
- color: var(--text);
+ color: var(--muted);
  border: 1px solid var(--border);
  }
- .icon-btn.delete {
+ .icon-btn:hover {
+ color: var(--primary);
+ border-color: var(--primary);
+ background: var(--card);
+ }
+ .icon-btn.pinned-active {
+ color: var(--primary);
+ background: var(--primary-light);
+ border-color: var(--primary);
+ }
+ .icon-btn.delete:hover {
  color: var(--danger);
+ border-color: var(--danger);
+ background: var(--danger-bg);
+ }
+ /* Boş vəziyyət dizaynı */
+ .empty-state {
+ grid-column: 1 / -1;
+ text-align: center;
+ padding: 56px 20px;
+ background: var(--card);
+ border: 1px dashed var(--border);
+ border-radius: 18px;
+ color: var(--muted);
+ }
+ .empty-state svg {
+ margin-bottom: 12px;
+ opacity: 0.5;
+ }
+ .empty-state p {
+ font-size: 15px;
+ font-weight: 500;
  }
  </style>
 </head>
 <body>
  <!-- PAROLLA GİRİŞ EKRANI -->
  <div id="login-screen">
- <h2> Qeydlərə Giriş</h2>
+ <div class="login-icon">
+ <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+ <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+ </svg>
+ </div>
+ <h2>Qeydlərə Giriş</h2>
  <p id="login-subtitle">Davam etmək üçün parolunuzu daxil edin</p>
  <div class="input-group">
  <input type="password" id="password-input" placeholder="Parolu daxil edin..." />
@@ -329,15 +510,51 @@
  <!-- ƏSAS TƏTBİQ EKRANI -->
  <div id="app-screen">
  <header>
+ <div class="brand-title">
+ <div class="brand-badge">
+ <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+ <polyline points="14 2 14 8 20 8"></polyline>
+ <line x1="16" y1="13" x2="8" y2="13"></line>
+ <line x1="16" y1="17" x2="8" y2="17"></line>
+ <polyline points="10 9 9 9 8 9"></polyline>
+ </svg>
+ </div>
  <div>
- <h2> Mənim Qeydlərim</h2>
- <small style="color: var(--muted);">Şəxsi və İş qeydləriniz təhlükəsiz saxlanılır</small>
+ <h2>Mənim Qeydlərim</h2>
+ <small>Şəxsi və İş qeydləriniz təhlükəsiz saxlanılır</small>
+ </div>
  </div>
  <div class="header-actions">
- <button class="btn-secondary" onclick="toggleTheme()"> Tema</button>
- <button class="btn-secondary" onclick="exportNotes()"> Yedəklə (JSON)</button>
- <button class="btn-secondary" onclick="changePassword()"> Parolu Dəyiş</button>
- <button class="btn-secondary" onclick="logout()"> Çıxış</button>
+ <button class="btn-secondary" onclick="toggleTheme()">
+ <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+ </svg>
+ Tema
+ </button>
+ <button class="btn-secondary" onclick="exportNotes()">
+ <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+ <polyline points="7 10 12 15 17 10"></polyline>
+ <line x1="12" y1="15" x2="12" y2="3"></line>
+ </svg>
+ Yedəklə (JSON)
+ </button>
+ <button class="btn-secondary" onclick="changePassword()">
+ <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5
+7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+ </svg>
+ Parolu Dəyiş
+ </button>
+ <button class="btn-secondary" onclick="logout()">
+ <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+ <polyline points="16 17 21 12 16 7"></polyline>
+ <line x1="21" y1="12" x2="9" y2="12"></line>
+ </svg>
+ Çıxış
+ </button>
  </div>
  </header>
  <!-- Qeyd Əlavə Etmə Bölməsi -->
@@ -345,26 +562,44 @@
  <div class="form-row">
  <input type="text" id="note-title" placeholder="Qeydin başlığı..." />
  <select id="note-category">
- <option value="personal"> Şəxsi</option>
- <option value="work"> İş</option>
+ <option value="personal">Şəxsi</option>
+ <option value="work">İş</option>
  </select>
  </div>
  <textarea id="note-content" placeholder="Qeydinizi bura yazın..."></textarea>
  <div class="file-upload-box">
- <label for="note-file"> Şəkil və ya fayl əlavə et (maks. 2MB):</label>
+ <label for="note-file">
+ <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2
+0 0 1-2.83-2.83l8.49-8.48"></path>
+ </svg>
+ Şəkil və ya fayl əlavə et (maks. 2MB):
+ </label>
  <input type="file" id="note-file" accept="image/*,.pdf,.doc,.docx,.txt,.xlsx" />
  </div>
- <button class="btn-primary" onclick="addNote()">+ Qeydi Yadda Saxla</button>
+ <button class="btn-primary" onclick="addNote()">
+ <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+ <line x1="12" y1="5" x2="12" y2="19"></line>
+ <line x1="5" y1="12" x2="19" y2="12"></line>
+ </svg>
+ Qeydi Yadda Saxla
+ </button>
  </div>
  <!-- Kateqoriya Filtrləri və Axtarış -->
  <div class="toolbar">
  <div class="tabs">
  <button class="tab-btn active" onclick="setFilter('all', this)">Hamısı</button>
- <button class="tab-btn" onclick="setFilter('personal', this)"> Şəxsi</button>
- <button class="tab-btn" onclick="setFilter('work', this)"> İş</button>
+ <button class="tab-btn" onclick="setFilter('personal', this)">Şəxsi</button>
+ <button class="tab-btn" onclick="setFilter('work', this)">İş</button>
  </div>
- <input type="text" class="search-box" id="search-input" placeholder=" Qeydlərdə axtar..."
+ <div class="search-wrapper">
+ <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <circle cx="11" cy="11" r="8"></circle>
+ <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+ </svg>
+ <input type="text" class="search-box" id="search-input" placeholder="Qeydlərdə axtar..."
 oninput="renderNotes()" />
+ </div>
  </div>
  <!-- Qeydlər Şəbəkəsi -->
  <div class="notes-grid" id="notes-container"></div>
@@ -375,7 +610,6 @@ oninput="renderNotes()" />
  const THEME_KEY = "notes_app_theme";
  let notes = JSON.parse(localStorage.getItem(NOTES_KEY)) || [];
  let currentFilter = "all";
- // İlkin yoxlama: Parol təyin olunubmu?
  window.onload = function () {
  if (localStorage.getItem(THEME_KEY) === "dark") {
  document.body.classList.add("dark");
@@ -513,12 +747,18 @@ oninput="renderNotes()" />
  n.content.toLowerCase().includes(query);
  return matchesCat && matchesQuery;
  });
- // Sabitlənmiş (Pin) qeydləri önə gətir
  filtered.sort((a, b) => Number(b.pinned) - Number(a.pinned));
  container.innerHTML = "";
  if (filtered.length === 0) {
- container.innerHTML = `<p style="color: var(--muted); grid-column: 1/-1; text-align:center; padding:
-30px;">Heç bir qeyd tapılmadı.</p>`;
+ container.innerHTML = `
+ <div class="empty-state">
+ <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24
+24">
+ <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+ <polyline points="14 2 14 8 20 8"></polyline>
+ </svg>
+ <p>Heç bir qeyd tapılmadı.</p>
+ </div>`;
  return;
  }
  filtered.forEach(note => {
@@ -535,20 +775,41 @@ oninput="renderNotes()" />
  attachmentHTML = `
  <div class="note-attachment">
  <a class="file-chip" href="${note.attachment.data}" download="${note.attachment.name}">
- ${note.attachment.name} (Yüklə)
+ <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0
+24 24">
+ <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+ <polyline points="7 10 12 15 17 10"></polyline>
+ <line x1="12" y1="15" x2="12" y2="3"></line>
+ </svg>
+ ${note.attachment.name}
  </a>
  </div>`;
  }
  }
- const catLabel = note.category === "work" ? " İş" : " Şəxsi";
+ const catLabel = note.category === "work" ? "İş" : "Şəxsi";
  card.innerHTML = `
  <div>
  <div class="note-header">
  <span class="badge ${note.category}">${catLabel}</span>
  <div class="card-actions">
- <button class="icon-btn" title="Sabitlə" onclick="togglePin(${note.id})">${note.pinned ? " " :
-" "}</button>
- <button class="icon-btn delete" title="Sil" onclick="deleteNote(${note.id})"> </button>
+ <button class="icon-btn ${note.pinned ? 'pinned-active' : ''}" title="Sabitlə"
+onclick="togglePin(${note.id})">
+ <svg width="14" height="14" fill="${note.pinned ? 'currentColor' : 'none'}"
+stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path d="M12 17v5"></path>
+ <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0
+0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1
+1 0 0 1 1 1z"></path>
+ </svg>
+ </button>
+ <button class="icon-btn delete" title="Sil" onclick="deleteNote(${note.id})">
+ <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0
+24 24">
+ <polyline points="3 6 5 6 21 6"></polyline>
+ <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2
+2v2"></path>
+ </svg>
+ </button>
  </div>
  </div>
  <div class="note-title">${escapeHTML(note.title)}</div>
@@ -556,7 +817,7 @@ oninput="renderNotes()" />
  ${attachmentHTML}
  </div>
  <div class="note-footer">
- <span> ${note.date}</span>
+ <span>${note.date}</span>
  </div>
  `;
  container.appendChild(card);
