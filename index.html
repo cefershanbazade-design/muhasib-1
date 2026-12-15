@@ -218,6 +218,21 @@ th{text-transform:uppercase;letter-spacing:.06em}
  .authbox{padding:25px 21px}
 }
 
+
+/* Chat layout fix: keep composer visible and scroll messages internally */
+.chatapp{min-height:0}
+.chatmain{min-height:0;min-width:0;overflow:hidden}
+.chatmessages{min-height:0;flex:1 1 0;overflow-y:auto;overscroll-behavior:contain}
+.chatcomposerbox{flex:0 0 auto;min-height:0;background:var(--card);position:relative;z-index:1}
+.chatroomhead{flex:0 0 auto}
+@media(max-width:760px){
+  .chatapp{height:72vh;min-height:420px}
+  .chatmain{min-height:0}
+  .chatmessages{min-height:0}
+  .chatcomposerbox{padding:9px}
+  .chatcomposer textarea{min-height:42px}
+}
+
 </style>
 </head>
 <body>
