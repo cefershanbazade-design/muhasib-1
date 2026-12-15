@@ -923,7 +923,7 @@ async function loadV2Messages(id){
    .select('id,message').in('id',replyIds);
   if(!replyError)replyMap=Object.fromEntries((replyRows||[]).map(r=>[r.id,r]));
  }
- const html=await Promise.all(rows.map(async m=>{
+ const html=(await Promise.all(rows.map(async m=>{
   let url='';
   if(m.attachment_path){
    const {data:signed}=await sb.storage.from(CHAT_BUCKET).createSignedUrl(m.attachment_path,3600);
@@ -935,7 +935,7 @@ async function loadV2Messages(id){
   const replied=replyMap[m.reply_to];
   const reply=replied?.message?`<div class="chatquote">Cavab: ${esc(replied.message.slice(0,140))}</div>`:'';
   return `<article class="chatmsg ${mine?'mine':''}"><div class="chatmeta"><b>${esc(m.sender?.full_name||'Əməkdaş')}</b><span>${new Date(m.created_at).toLocaleString('az-AZ')}${m.edited_at?' · redaktə edilib':''}</span></div>${reply}${m.deleted_at?'<i class="muted">Bu mesaj silinib</i>':(m.message?`<div class="chattext">${esc(m.message)}</div>`:'')}${!m.deleted_at?v2AttachmentMarkup(m,url):''}<div class="chatreactions">${Object.entries(grouped).map(([e,n])=>`<button class="btn soft small" type="button" onclick="toggleV2Reaction('${m.id}','${e}')">${esc(e)} ${n}</button>`).join(' ')}</div><div class="chatmsgtools"><button type="button" onclick="setV2Reply('${m.id}','${esc((m.message||m.attachment_name||'Fayl').slice(0,120))}')">↩ Cavab</button><button type="button" onclick="toggleV2Reaction('${m.id}','👍')">👍</button><button type="button" onclick="toggleV2Reaction('${m.id}','❤️')">❤️</button>${mine&&!m.deleted_at?`<button type="button" onclick="editV2Message('${m.id}','${esc(m.message||'')}')">✎ Redaktə</button><button type="button" onclick="deleteV2Message('${m.id}')">Sil</button>`:''}</div></article>`;
- })).join('');
+ }))).join('');
  box.innerHTML=html||'<div class="empty">Bu söhbətdə hələ mesaj yoxdur. İlk mesajı sən yaz!</div>';
  box.scrollTop=box.scrollHeight;
 }
