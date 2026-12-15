@@ -92,6 +92,42 @@ th{font-size:10px;color:var(--muted)}
 .live{font-size:11px;color:var(--green);font-weight:800}
 .activity{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
 .activity:last-child{border:0}
+.chatwrap{display:flex;flex-direction:column;height:min(68vh,680px);min-height:420px}
+.chatmessages{flex:1;overflow:auto;padding:8px 4px;display:flex;flex-direction:column;gap:10px}
+.chatmsg{max-width:min(78%,620px);padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:var(--bg);align-self:flex-start;overflow-wrap:anywhere}
+.chatmsg.mine{align-self:flex-end;background:rgba(56,103,245,.10);border-color:rgba(56,103,245,.22)}
+.chatmeta{font-size:11px;color:var(--muted);margin-bottom:4px;display:flex;gap:9px;flex-wrap:wrap}
+.chattext{white-space:pre-wrap;font-size:13px}.chatattach{display:block;max-width:min(100%,420px);margin-top:8px;border-radius:10px}.chatattach img{max-width:100%;max-height:300px;border-radius:10px;display:block}.chatfile{display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--blue);text-decoration:none;font-weight:700;font-size:12px}.chattools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px 0}.chattools .btn{white-space:nowrap}.chatstatus{font-size:11px;color:var(--muted)}.recording{background:var(--red)!important;color:white!important}
+.chatcomposer{display:flex;gap:9px;padding-top:12px;border-top:1px solid var(--line)}
+.chatcomposer textarea{flex:1;min-width:0;min-height:44px;max-height:120px;resize:vertical;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text)}
+
+.chatapp{display:grid;grid-template-columns:280px minmax(0,1fr);height:min(74vh,760px);min-height:500px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.chatlist{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.chatlisthead{padding:12px;border-bottom:1px solid var(--line)}
+.chatlisthead .toolbar{margin:10px 0 0}
+.chatlisthead input{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}
+.chatlistitems{overflow:auto;flex:1}
+.chatroomitem{width:100%;border:0;border-bottom:1px solid var(--line);padding:12px;text-align:left;background:transparent;color:var(--text);display:flex;gap:10px;align-items:center}
+.chatroomitem.active,.chatroomitem:hover{background:var(--blue);color:white}
+.chatavatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:rgba(49,94,251,.12);color:var(--blue);font-weight:800}
+.chatroomitem.active .chatavatar,.chatroomitem:hover .chatavatar{background:#ffffff30;color:white}
+.chatroomname{font-weight:800;font-size:13px}.chatroomlast{font-size:11px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:185px}
+.chatmain{display:flex;flex-direction:column;min-width:0}
+.chatroomhead{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chatroomhead strong{font-size:14px}.chatmessages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.chatmsg{max-width:min(78%,620px);padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);align-self:flex-start;overflow-wrap:anywhere;box-shadow:0 2px 8px #00000008}
+.chatmsg.mine{align-self:flex-end;background:rgba(56,103,245,.10);border-color:rgba(56,103,245,.22)}
+.chatmeta{font-size:11px;color:var(--muted);margin-bottom:4px;display:flex;gap:9px;flex-wrap:wrap}.chattext{white-space:pre-wrap;font-size:13px}
+.chatquote{border-left:3px solid var(--blue);padding:5px 8px;margin:4px 0 7px;background:var(--bg);border-radius:4px;font-size:11px;color:var(--muted)}
+.chatmsgtools{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.chatmsgtools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px}
+.chatreactions{font-size:12px;margin-top:6px}.chatcomposerbox{padding:10px 12px;border-top:1px solid var(--line)}
+.chatcomposer{display:flex;gap:8px;align-items:flex-end}.chatcomposer textarea{flex:1;min-width:0;min-height:42px;max-height:120px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
+.chattools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.chatstatus{font-size:11px;color:var(--muted)}
+.chatattach{display:block;max-width:min(100%,420px);margin-top:8px}.chatattach img{max-width:100%;max-height:280px;border-radius:9px;display:block}.chatfile{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--blue);text-decoration:none;font-weight:700;font-size:12px}
+.chatrecording{color:var(--red);font-weight:800}.chatnewbtns{display:flex;gap:6px}.chatnewbtns button{flex:1}
+@media(max-width:760px){.chatapp{grid-template-columns:110px minmax(0,1fr);height:68vh;min-height:440px}.chatroomitem{padding:10px 6px;display:block;text-align:center}.chatroomitem .chatavatar{margin:0 auto 5px}.chatroomlast{display:none}.chatroomname{font-size:10px;white-space:normal}.chatlisthead{padding:7px}.chatlisthead .chatnewbtns{flex-direction:column}.chatlisthead input{font-size:11px}.chatmsg{max-width:92%}.chatroomhead{padding:9px}.chatroomhead .btn{font-size:10px;padding:6px}}
+
+@media(max-width:600px){.chatwrap{height:65vh;min-height:360px}}
 @media(max-width:900px){
 .shell{grid-template-columns:1fr;padding:10px}
 .side{height:auto;position:static}
@@ -247,6 +283,7 @@ th{text-transform:uppercase;letter-spacing:.06em}
 <nav class="nav">
 <button class="active" data-page="dashboard" onclick="page('dashboard',this)">▦ İcmal</button>
 <button data-page="tasks" onclick="page('tasks',this)">☷ Bütün işlər</button>
+<button data-page="chat" onclick="page('chat',this)">💬 Canlı çat</button>
 <button data-page="clients" onclick="page('clients',this)">♙ Müştərilər</button>
 <button data-page="activity" onclick="page('activity',this)">◷ Əməliyyat tarixçəsi</button>
 </nav>
@@ -314,6 +351,39 @@ th{text-transform:uppercase;letter-spacing:.06em}
 </select>
 </div>
 <div id="taskList"></div>
+</div>
+</section>
+
+<section id="chatPage" class="page">
+<div class="panel">
+ <div class="panelhead"><h2>Mühasib Pro Chat</h2><span class="live">● Canlı sinxronizasiya</span></div>
+ <div class="chatapp">
+  <aside class="chatlist">
+   <div class="chatlisthead">
+    <div class="chatnewbtns"><button class="btn primary small" type="button" onclick="newDirectChat()">＋ Şəxsi</button><button class="btn soft small" type="button" onclick="newGroupChat()">＋ Qrup</button></div>
+    <div style="margin-top:9px"><input id="chatSearch" placeholder="Söhbət axtar..." oninput="renderChatList()"></div>
+   </div>
+   <div id="chatConversationList" class="chatlistitems"><div class="empty">Söhbətlər yüklənir...</div></div>
+  </aside>
+  <section class="chatmain">
+   <header class="chatroomhead"><div><strong id="chatRoomTitle">Söhbət seçin</strong><div class="muted" id="chatRoomSub" style="font-size:11px">Şəxsi və ya qrup söhbəti başladın</div></div><div style="display:flex;align-items:center;gap:8px"><span id="chatMemberCount" class="muted" style="font-size:11px"></span><button id="voiceCallBtn" class="btn green small" type="button" onclick="startV2VoiceCall()" disabled>📞 Zəng et</button><button id="endCallBtn" class="btn red small hidden" type="button" onclick="endV2VoiceCall(true)">☎ Bitir</button></div></header>
+   <div id="chatMessages" class="chatmessages"><div class="empty">Soldan söhbət seçin və ya yenisini yaradın.</div></div>
+   <div class="chatcomposerbox">
+    <div class="chattools">
+     <button class="btn soft small" type="button" onclick="$('chatFileInput').click()">📎 Fayl</button>
+     <input id="chatFileInput" type="file" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" onchange="sendV2ChatFile(this.files[0])">
+     <button id="recordBtn" class="btn soft small" type="button" onclick="toggleV2VoiceRecording()">🎙️ Səs yaz</button>
+     <span id="chatStatus" class="chatstatus">Şəkil, video, sənəd və səsli mesaj · 20 MB</span>
+    </div>
+    <div id="chatCallStatus" class="chatstatus" style="padding:4px 0" aria-live="polite"></div>
+    <div id="chatReplyPreview" class="chatquote hidden"></div>
+    <form class="chatcomposer" onsubmit="sendV2ChatMessage(event)">
+     <textarea id="chatInput" maxlength="5000" placeholder="Mesaj yaz... (Enter — göndər, Shift+Enter — yeni sətir)" disabled></textarea>
+     <button id="chatSendBtn" class="btn primary" type="submit" disabled>➤</button>
+    </form>
+   </div>
+  </section>
+ </div>
 </div>
 </section>
 
@@ -515,6 +585,7 @@ $('app').classList.remove('hidden');
 $('sideName').textContent=prof.full_name;
 $('sideEmail').textContent=u.email;
 await loadAll();
+await loadChatConversations();
 subscribe();
 page('dashboard');
 }
@@ -549,6 +620,9 @@ channel=sb.channel('company-shared-work')
 .on('postgres_changes',{event:'*',schema:'public',table:'tasks'},()=>loadAll())
 .on('postgres_changes',{event:'*',schema:'public',table:'clients'},()=>loadAll())
 .on('postgres_changes',{event:'*',schema:'public',table:'activity_log'},()=>loadAll())
+.on('postgres_changes',{event:'*',schema:'public',table:'chat_v2_messages'},()=>{if(activeV2Conversation)loadV2Messages(activeV2Conversation);loadChatConversations();})
+.on('postgres_changes',{event:'*',schema:'public',table:'chat_v2_members'},()=>loadChatConversations())
+.on('postgres_changes',{event:'*',schema:'public',table:'chat_v2_conversations'},()=>loadChatConversations())
 .subscribe();
 }
 
@@ -556,8 +630,9 @@ function page(p,el){
 document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
 $(p+'Page').classList.add('active');
 document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
-$('pageTitle').textContent=({dashboard:'İcmal',tasks:'Bütün işlər',clients:'Müştərilər',activity:'Əməliyyat tarixçəsi'})[p];
+$('pageTitle').textContent=({dashboard:'İcmal',tasks:'Bütün işlər',chat:'Canlı çat',clients:'Müştərilər',activity:'Əməliyyat tarixçəsi'})[p];
 if(p==='tasks')render();
+if(p==='chat')loadChatConversations();
 if(p==='clients')renderClients();
 if(p==='activity')renderActivity();
 }
@@ -740,6 +815,238 @@ e.target.reset();
 closeModal('clientModal');
 toast('Müştəri əlavə edildi');
 }
+
+const CHAT_BUCKET='team-chat-v2-files';
+let v2Conversations=[],v2Profiles=[],activeV2Conversation=null,v2ReplyTo=null,v2VoiceRecorder=null,v2VoiceChunks=[],v2VoiceStream=null;
+let v2CallChannel=null,v2Peer=null,v2CallStream=null,v2RemoteStream=null,v2CallRole=null,v2PendingOffer=null,v2CallBusy=false,v2CallPeerId=null,v2IceQueue=[];
+
+async function loadChatConversations(){
+ if(!sb||!user)return;
+ const list=$('chatConversationList');if(!list)return;
+ const {data:mine,error}=await sb.from('chat_v2_members').select('conversation_id,last_read_at').eq('user_id',user.id);
+ if(error){list.innerHTML='<div class="empty">Çat bazası qurulmayıb. SQL mərhələ 1 kodunu icra edin.</div>';return;}
+ const ids=(mine||[]).map(x=>x.conversation_id);
+ if(!ids.length){v2Conversations=[];renderChatList();$('chatMessages').innerHTML='<div class="empty">Hələ söhbət yoxdur. “Şəxsi” və ya “Qrup” düyməsi ilə başlayın.</div>';return;}
+ const [{data:convs,error:ce},{data:members,error:me},{data:profiles,error:pe}]=await Promise.all([
+  sb.from('chat_v2_conversations').select('*').in('id',ids).order('updated_at',{ascending:false}),
+  sb.from('chat_v2_members').select('conversation_id,user_id,last_read_at').in('conversation_id',ids),
+  sb.from('profiles').select('id,full_name')
+ ]);
+ if(ce||me||pe){toast((ce||me||pe).message);return;}
+ v2Profiles=profiles||[];
+ v2Conversations=(convs||[]).map(c=>({...c,members:(members||[]).filter(m=>m.conversation_id===c.id).map(m=>({...m,profile:v2Profiles.find(p=>p.id===m.user_id)}))}));
+ renderChatList();
+ if(activeV2Conversation && ids.includes(activeV2Conversation)) await loadV2Messages(activeV2Conversation);
+ else if(activeV2Conversation && !ids.includes(activeV2Conversation)){activeV2Conversation=null;}
+}
+
+function v2ConversationTitle(c){
+ if(c.kind==='group')return c.title||'Adsız qrup';
+ const other=(c.members||[]).find(m=>m.user_id!==user.id);
+ return other?.profile?.full_name||'Şəxsi söhbət';
+}
+function renderChatList(){
+ const box=$('chatConversationList');if(!box)return;
+ const q=($('chatSearch')?.value||'').toLowerCase();
+ const rows=v2Conversations.filter(c=>v2ConversationTitle(c).toLowerCase().includes(q));
+ box.innerHTML=rows.length?rows.map(c=>{
+  const title=v2ConversationTitle(c),active=c.id===activeV2Conversation;
+  const initial=title.trim().charAt(0).toUpperCase()||'M';
+  return `<button class="chatroomitem ${active?'active':''}" onclick="openV2Conversation('${c.id}')"><span class="chatavatar">${esc(initial)}</span><span style="min-width:0"><span class="chatroomname">${esc(title)}</span><span class="chatroomlast">${c.kind==='group'?'Qrup · ': 'Şəxsi · '}${(c.members||[]).length} nəfər</span></span></button>`;
+ }).join(''):'<div class="empty" style="padding:18px 8px">Söhbət tapılmadı.</div>';
+}
+
+async function newDirectChat(){
+ if(!v2Profiles.length){const {data}=await sb.from('profiles').select('id,full_name');v2Profiles=data||[];}
+ const others=v2Profiles.filter(p=>p.id!==user.id);
+ if(!others.length)return toast('Başqa əməkdaş profili tapılmadı.');
+ const menu=others.map((p,i)=>`${i+1}. ${p.full_name}`).join('\n');
+ const answer=prompt('Şəxsi söhbət üçün əməkdaşı nömrə ilə seçin:\n'+menu);
+ if(answer===null)return;const n=Number(answer),chosen=others[n-1];
+ if(!chosen)return toast('Düzgün əməkdaş nömrəsi daxil edin.');
+ await createV2Conversation('direct','',[chosen.id]);
+}
+async function newGroupChat(){
+ if(!v2Profiles.length){const {data}=await sb.from('profiles').select('id,full_name');v2Profiles=data||[];}
+ const others=v2Profiles.filter(p=>p.id!==user.id);
+ if(others.length<1)return toast('Qrup yaratmaq üçün başqa əməkdaş yoxdur.');
+ const title=prompt('Qrupun adını yazın:');if(!title?.trim())return;
+ const menu=others.map((p,i)=>`${i+1}. ${p.full_name}`).join('\n');
+ const answer=prompt('Üzvlərin nömrələrini vergüllə yazın (məsələn: 1,2):\n'+menu);
+ if(answer===null)return;
+ const chosen=[...new Set(answer.split(',').map(x=>Number(x.trim())).filter(n=>Number.isInteger(n)&&n>0&&n<=others.length))].map(n=>others[n-1]);
+ if(!chosen.length)return toast('Ən azı bir əməkdaş seçin.');
+ await createV2Conversation('group',title.trim(),chosen.map(p=>p.id));
+}
+async function createV2Conversation(kind,title,memberIds){
+ const {data,error}=await sb.rpc('chat_v2_create_conversation',{p_kind:kind,p_title:title,p_member_ids:memberIds});
+ if(error)return toast('Söhbət yaradıla bilmədi: '+error.message);
+ await loadChatConversations();await openV2Conversation(data);
+}
+
+async function openV2Conversation(id){
+ activeV2Conversation=id;v2ReplyTo=null;
+ await closeV2CallChannel();
+ $('voiceCallBtn').disabled=false; $('chatCallStatus').textContent='';
+ $('chatReplyPreview').classList.add('hidden');$('chatInput').disabled=false;$('chatSendBtn').disabled=false;
+ const c=v2Conversations.find(x=>x.id===id);
+ $('chatRoomTitle').textContent=c?v2ConversationTitle(c):'Söhbət';
+ $('chatRoomSub').textContent=c?.kind==='group'?'Qrup söhbəti':'Şəxsi yazışma';
+ $('chatMemberCount').textContent=c?(c.members.length+' üzv'):'';
+ renderChatList();await loadV2Messages(id);
+ await sb.rpc('chat_v2_mark_read',{p_conversation_id:id});
+ await openV2CallChannel(id);
+}
+
+function v2AttachmentMarkup(m,url){
+ if(!url)return '';
+ const name=esc(m.attachment_name||'Fayl'),type=(m.attachment_type||'').toLowerCase();
+ if(type.startsWith('image/'))return `<a class="chatattach" href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="${name}" loading="lazy"></a>`;
+ if(type.startsWith('audio/'))return `<div class="chatattach"><audio controls preload="none" src="${esc(url)}" style="width:min(100%,340px)"></audio></div>`;
+ if(type.startsWith('video/'))return `<video class="chatattach" controls preload="metadata" src="${esc(url)}" style="width:min(100%,360px);max-height:260px"></video>`;
+ return `<div class="chatattach"><a class="chatfile" href="${esc(url)}" target="_blank" rel="noopener">📄 ${name} · Aç / yüklə</a></div>`;
+}
+async function loadV2Messages(id){
+ if(!id||!sb)return;const box=$('chatMessages');
+ const {data,error}=await sb.from('chat_v2_messages').select('*,sender:profiles!chat_v2_messages_sender_id_fkey(full_name),reply:chat_v2_messages!chat_v2_messages_reply_to_fkey(id,message,sender_id)').eq('conversation_id',id).order('created_at',{ascending:true}).limit(250);
+ if(error){box.innerHTML='<div class="empty">Mesajlar yüklənmədi: '+esc(error.message)+'</div>';return;}
+ const rows=data||[];
+ const html=await Promise.all(rows.map(async m=>{
+  let url='';if(m.attachment_path){const {data:signed}=await sb.storage.from(CHAT_BUCKET).createSignedUrl(m.attachment_path,3600);url=signed?.signedUrl||'';}
+  const mine=m.sender_id===user.id;
+  const reactions=await sb.from('chat_v2_reactions').select('emoji,user_id').eq('message_id',m.id);
+  const grouped={};(reactions.data||[]).forEach(r=>grouped[r.emoji]=(grouped[r.emoji]||0)+1);
+  const reply=m.reply?.message?`<div class="chatquote">Cavab: ${esc(m.reply.message.slice(0,140))}</div>`:'';
+  return `<article class="chatmsg ${mine?'mine':''}"><div class="chatmeta"><b>${esc(m.sender?.full_name||'Əməkdaş')}</b><span>${new Date(m.created_at).toLocaleString('az-AZ')}${m.edited_at?' · redaktə edilib':''}</span></div>${reply}${m.deleted_at?'<i class="muted">Bu mesaj silinib</i>':(m.message?`<div class="chattext">${esc(m.message)}</div>`:'')}${!m.deleted_at?v2AttachmentMarkup(m,url):''}<div class="chatreactions">${Object.entries(grouped).map(([e,n])=>`<button class="btn soft small" type="button" onclick="toggleV2Reaction('${m.id}','${e}')">${esc(e)} ${n}</button>`).join(' ')}</div><div class="chatmsgtools"><button type="button" onclick="setV2Reply('${m.id}','${esc((m.message||m.attachment_name||'Fayl').slice(0,120))}')">↩ Cavab</button><button type="button" onclick="toggleV2Reaction('${m.id}','👍')">👍</button><button type="button" onclick="toggleV2Reaction('${m.id}','❤️')">❤️</button>${mine&&!m.deleted_at?`<button type="button" onclick="editV2Message('${m.id}','${esc(m.message||'')}')">✎ Redaktə</button><button type="button" onclick="deleteV2Message('${m.id}')">Sil</button>`:''}</div></article>`;
+ })).join('');
+ box.innerHTML=html||'<div class="empty">Bu söhbətdə hələ mesaj yoxdur. İlk mesajı sən yaz!</div>';
+ box.scrollTop=box.scrollHeight;
+}
+function setV2Reply(id,text){v2ReplyTo=id;$('chatReplyPreview').textContent='Cavab yazılır: '+text;$('chatReplyPreview').classList.remove('hidden');$('chatInput').focus();}
+async function sendV2ChatMessage(e){
+ e.preventDefault();if(!activeV2Conversation)return toast('Əvvəl söhbət seçin.');
+ const input=$('chatInput'),message=input.value.trim();if(!message)return;
+ const payload={conversation_id:activeV2Conversation,sender_id:user.id,message,reply_to:v2ReplyTo};
+ const btn=$('chatSendBtn');btn.disabled=true;
+ const {error}=await sb.from('chat_v2_messages').insert(payload);
+ btn.disabled=false;if(error)return toast('Mesaj göndərilmədi: '+error.message);
+ input.value='';v2ReplyTo=null;$('chatReplyPreview').classList.add('hidden');
+ await loadV2Messages(activeV2Conversation);await loadChatConversations();
+}
+async function sendV2ChatFile(file){
+ if(!file||!activeV2Conversation)return;
+ $('chatFileInput').value='';if(file.size>20*1024*1024)return toast('Fayl 20 MB-dan böyük ola bilməz.');
+ const allowed=file.type.startsWith('image/')||file.type.startsWith('audio/')||file.type.startsWith('video/')||['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation','text/plain','text/csv','application/zip','application/x-zip-compressed'].includes(file.type);
+ if(!allowed)return toast('Bu fayl formatına icazə verilmir.');
+ $('chatStatus').textContent='Fayl yüklənir...';
+ const safe=file.name.replace(/[^\w.\-()\u0400-\u04FF]/g,'_').slice(0,110)||'file';
+ const path=`${activeV2Conversation}/${user.id}/${crypto.randomUUID()}_${safe}`;
+ const {error:upErr}=await sb.storage.from(CHAT_BUCKET).upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
+ if(upErr){$('chatStatus').textContent='';return toast('Fayl yüklənmədi: '+upErr.message);}
+ const {error}=await sb.from('chat_v2_messages').insert({conversation_id:activeV2Conversation,sender_id:user.id,message:null,attachment_path:path,attachment_name:file.name,attachment_type:file.type||'application/octet-stream',attachment_size:file.size,reply_to:v2ReplyTo});
+ if(error){await sb.storage.from(CHAT_BUCKET).remove([path]);$('chatStatus').textContent='';return toast('Fayl mesajı qeydə alınmadı: '+error.message);}
+ $('chatStatus').textContent='Fayl göndərildi.';v2ReplyTo=null;$('chatReplyPreview').classList.add('hidden');await loadV2Messages(activeV2Conversation);
+}
+async function toggleV2VoiceRecording(){
+ const btn=$('recordBtn');
+ if(v2VoiceRecorder&&v2VoiceRecorder.state==='recording'){v2VoiceRecorder.stop();btn.disabled=true;btn.textContent='Hazırlanır...';return;}
+ if(!activeV2Conversation)return toast('Əvvəl söhbət seçin.');
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return toast('Brauzer səs yazısını dəstəkləmir. HTTPS bağlantısı tələb olunur.');
+ try{v2VoiceStream=await navigator.mediaDevices.getUserMedia({audio:true});v2VoiceChunks=[];
+  const mime=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
+  v2VoiceRecorder=new MediaRecorder(v2VoiceStream,mime?{mimeType:mime}:undefined);
+  v2VoiceRecorder.ondataavailable=e=>{if(e.data.size)v2VoiceChunks.push(e.data);};
+  v2VoiceRecorder.onstop=async()=>{const blob=new Blob(v2VoiceChunks,{type:v2VoiceRecorder.mimeType||'audio/webm'});v2VoiceStream?.getTracks().forEach(t=>t.stop());v2VoiceStream=null;const ext=blob.type.includes('ogg')?'ogg':'webm';const file=new File([blob],`voice-${Date.now()}.${ext}`,{type:blob.type});btn.disabled=false;btn.textContent='🎙️ Səs yaz';btn.classList.remove('chatrecording');await sendV2ChatFile(file);};
+  v2VoiceRecorder.start();btn.textContent='⏹ Yazını bitir';btn.classList.add('chatrecording');$('chatStatus').textContent='Səs yazılır. Bitirmək üçün düyməyə bas.';
+ }catch(err){toast('Mikrofon icazəsi alınmadı: '+err.message);}
+}
+// Səsli zənglər: WebRTC media + Supabase Realtime Broadcast siqnallaşması.
+// Zəng edən və qəbul edən eyni söhbət ekranında olmalıdır. İstehsal mühitində TURN serveri tövsiyə olunur.
+const V2_RTC_CONFIG={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
+async function openV2CallChannel(id){
+ if(!sb||!id)return;
+ v2CallChannel=sb.channel('chat-v2-call-'+id,{config:{broadcast:{self:false}}});
+ v2CallChannel.on('broadcast',{event:'signal'},async({payload})=>{
+  if(!payload||payload.from===user.id)return;
+  try{
+   if(payload.to&&payload.to!==user.id)return;
+   if(payload.type==='offer'){
+    if(v2CallBusy){await sendV2CallSignal({type:'busy',to:payload.from});return;}
+    v2PendingOffer=payload;v2CallPeerId=payload.from;
+    const accept=confirm((payload.from_name||'Əməkdaş')+' sizə səsli zəng edir. Qəbul edirsiniz?');
+    if(!accept){await sendV2CallSignal({type:'reject',to:payload.from});v2PendingOffer=null;return;}
+    await acceptV2VoiceCall();
+   }else if(payload.type==='answer'&&v2Peer){await v2Peer.setRemoteDescription(new RTCSessionDescription(payload.answer));await flushV2IceQueue();}
+   else if(payload.type==='ice'&&v2Peer&&payload.candidate){if(v2Peer.remoteDescription)await v2Peer.addIceCandidate(new RTCIceCandidate(payload.candidate));else v2IceQueue.push(payload.candidate);}
+   else if(payload.type==='hangup'||payload.type==='reject'||payload.type==='busy'){
+    const msg=payload.type==='busy'?'Əməkdaş hazırda başqa zəngdədir.':payload.type==='reject'?'Zəng qəbul edilmədi.':'Zəng qarşı tərəf tərəfindən bitirildi.';
+    $('chatCallStatus').textContent=msg;await cleanupV2Call(false);
+   }
+  }catch(err){console.error(err);$('chatCallStatus').textContent='Zəng xətası: '+err.message;await cleanupV2Call(false);}
+ });
+ const {error}=await v2CallChannel.subscribe();if(error)console.error('Call channel:',error);
+}
+async function sendV2CallSignal(payload){
+ if(!v2CallChannel)return;
+ await v2CallChannel.send({type:'broadcast',event:'signal',payload:{...payload,to:payload.to||v2CallPeerId,from:user.id,from_name:profile?.full_name||user.email||'Əməkdaş'}});
+}
+async function prepareV2Peer(){
+ v2CallStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+ v2Peer=new RTCPeerConnection(V2_RTC_CONFIG);
+ v2RemoteStream=new MediaStream();
+ v2Peer.ontrack=e=>{e.streams[0]?.getTracks().forEach(t=>v2RemoteStream.addTrack(t));let a=$('v2RemoteAudio');if(!a){a=document.createElement('audio');a.id='v2RemoteAudio';a.autoplay=true;a.playsInline=true;a.style.display='none';document.body.appendChild(a);}a.srcObject=v2RemoteStream;a.play().catch(()=>{});};
+ v2CallStream.getTracks().forEach(t=>v2Peer.addTrack(t,v2CallStream));
+ v2Peer.onicecandidate=e=>{if(e.candidate)sendV2CallSignal({type:'ice',candidate:e.candidate.toJSON()});};
+ v2Peer.onconnectionstatechange=()=>{if(!v2Peer)return;const st=v2Peer.connectionState;if(st==='connected')$('chatCallStatus').textContent='🟢 Səsli zəng aktivdir';if(st==='failed'||st==='disconnected'){ $('chatCallStatus').textContent='Bağlantı kəsildi.'; }};
+ v2CallBusy=true;$('voiceCallBtn').classList.add('hidden');$('endCallBtn').classList.remove('hidden');
+}
+async function startV2VoiceCall(){
+ if(!activeV2Conversation)return toast('Əvvəl söhbət seçin.');
+ const current=v2Conversations.find(c=>c.id===activeV2Conversation);
+ if(current?.kind!=='direct')return toast('Səsli zəng hazırda yalnız şəxsi söhbətlərdə mümkündür.');
+ v2CallPeerId=current.members.find(m=>m.user_id!==user.id)?.user_id||null;
+ if(!v2CallPeerId)return toast('Zəng ediləcək əməkdaş tapılmadı.');
+ if(v2CallBusy)return toast('Artıq zəngdəsiniz.');
+ if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)return toast('Brauzer səsli zəngi dəstəkləmir. HTTPS tələb olunur.');
+ try{
+  await prepareV2Peer();v2CallRole='caller';$('chatCallStatus').textContent='📞 Zəng edilir...';
+  const offer=await v2Peer.createOffer();await v2Peer.setLocalDescription(offer);
+  await sendV2CallSignal({type:'offer',to:v2CallPeerId,offer:v2Peer.localDescription.toJSON()});
+ }catch(err){toast('Zəng başlatmaq mümkün olmadı: '+err.message);await cleanupV2Call(false);}
+}
+async function acceptV2VoiceCall(){
+ if(!v2PendingOffer)return;
+ try{
+  await prepareV2Peer();v2CallRole='callee';
+  await v2Peer.setRemoteDescription(new RTCSessionDescription(v2PendingOffer.offer));await flushV2IceQueue();
+  const answer=await v2Peer.createAnswer();await v2Peer.setLocalDescription(answer);
+  await sendV2CallSignal({type:'answer',to:v2PendingOffer.from,answer:v2Peer.localDescription.toJSON()});
+  v2PendingOffer=null;$('chatCallStatus').textContent='🔊 Zəng qoşulur...';
+ }catch(err){toast('Zəngi qəbul etmək mümkün olmadı: '+err.message);await cleanupV2Call(false);}
+}
+async function flushV2IceQueue(){if(!v2Peer?.remoteDescription)return;for(const c of v2IceQueue.splice(0)){try{await v2Peer.addIceCandidate(new RTCIceCandidate(c));}catch(e){console.warn('ICE candidate:',e);}}}
+async function endV2VoiceCall(notify=true){
+ if(notify&&v2CallBusy)await sendV2CallSignal({type:'hangup'});
+ await cleanupV2Call(true);
+}
+async function cleanupV2Call(resetStatus){
+ v2CallStream?.getTracks().forEach(t=>t.stop());v2CallStream=null;
+ v2RemoteStream?.getTracks().forEach(t=>t.stop());v2RemoteStream=null;
+ if(v2Peer){v2Peer.ontrack=null;v2Peer.onicecandidate=null;v2Peer.close();v2Peer=null;}
+ const audio=$('v2RemoteAudio');if(audio){audio.pause();audio.srcObject=null;}
+ v2CallBusy=false;v2CallRole=null;v2PendingOffer=null;v2CallPeerId=null;v2IceQueue=[];
+ $('voiceCallBtn')?.classList.remove('hidden');$('voiceCallBtn').disabled=!activeV2Conversation;
+ $('endCallBtn')?.classList.add('hidden');if(resetStatus)$('chatCallStatus').textContent='';
+}
+async function closeV2CallChannel(){
+ if(v2CallBusy)await endV2VoiceCall(false);
+ if(v2CallChannel){await sb.removeChannel(v2CallChannel);v2CallChannel=null;}
+}
+
+async function editV2Message(id,current){const text=prompt('Mesajı redaktə et:',current);if(text===null)return;if(!text.trim())return toast('Boş mesaj saxlamaq olmaz.');const {error}=await sb.from('chat_v2_messages').update({message:text.trim(),edited_at:new Date().toISOString()}).eq('id',id);if(error)return toast('Redaktə alınmadı: '+error.message);await loadV2Messages(activeV2Conversation);}
+async function deleteV2Message(id){if(!confirm('Mesajı silmək istəyirsiniz?'))return;const {error}=await sb.from('chat_v2_messages').update({message:'Mesaj silinib',deleted_at:new Date().toISOString(),edited_at:new Date().toISOString()}).eq('id',id);if(error)return toast('Mesaj silinmədi: '+error.message);await loadV2Messages(activeV2Conversation);}
+async function toggleV2Reaction(id,emoji){const {data,error}=await sb.from('chat_v2_reactions').select('message_id').eq('message_id',id).eq('user_id',user.id).eq('emoji',emoji).maybeSingle();if(error)return toast(error.message);if(data){const r=await sb.from('chat_v2_reactions').delete().eq('message_id',id).eq('user_id',user.id).eq('emoji',emoji);if(r.error)return toast(r.error.message);}else{const r=await sb.from('chat_v2_reactions').insert({message_id:id,user_id:user.id,emoji});if(r.error)return toast(r.error.message);}await loadV2Messages(activeV2Conversation);}
+$('chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatInput').form.requestSubmit();}});
 
 function renderActivity(){
 $('activityList').innerHTML=activities.length?
