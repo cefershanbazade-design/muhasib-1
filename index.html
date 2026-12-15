@@ -1,996 +1,680 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="az">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#1e3a8a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Mühasib Pro — İş, Hesabat və Müştəri Planlayıcısı</title>
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --primary-light: #eff6ff;
-            --secondary: #2563eb;
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #cbd5e1;
-            --danger: #dc2626;
-            --warning: #d97706;
-            --success: #16a34a;
-        }
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; }
-        
-        .auth-wrapper {
-            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px;
-            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-        }
-        .auth-card {
-            background: white; width: 100%; max-width: 420px; padding: 26px; border-radius: 14px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-        }
-        .auth-header { text-align: center; margin-bottom: 20px; }
-        .auth-header h1 { margin: 0 0 6px 0; font-size: 24px; color: var(--primary); }
-        .auth-header p { margin: 0; font-size: 13px; color: var(--muted); }
-        .auth-tabs { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 20px; }
-        .auth-tab {
-            flex: 1; padding: 10px; text-align: center; cursor: pointer; font-weight: bold;
-            color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px;
-        }
-        .auth-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
-        .auth-msg {
-            padding: 10px; border-radius: 6px; font-size: 13px; margin-bottom: 15px; display: none;
-        }
-        .auth-msg.error { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; display: block; }
-        .auth-msg.success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; display: block; }
-
-        .app-wrapper { display: none; padding: 16px; }
-        .container { max-width: 1250px; margin: 0 auto; }
-        header {
-            background: var(--primary); color: white; padding: 16px 20px; border-radius: 12px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-            margin-bottom: 18px; box-shadow: 0 4px 10px rgba(30,58,138,0.15);
-        }
-        header h1 { margin: 0; font-size: 19px; }
-        .user-info { font-size: 13px; opacity: 0.9; margin-top: 3px; }
-        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        .btn {
-            border: none; padding: 9px 13px; border-radius: 7px; cursor: pointer;
-            font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
-            transition: 0.2s;
-        }
-        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
-        .btn-warning { background: var(--warning); color: white; }
-        .btn-success { background: var(--success); color: white; }
-        .btn-light { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
-        .btn-danger { background: var(--danger); color: white; }
-        .btn-primary { background: var(--secondary); color: white; }
-        .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
-
-        .stats-grid {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px;
-        }
-        .stat-box {
-            background: white; padding: 13px 15px; border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.04); border-left: 4px solid var(--secondary);
-        }
-        .stat-box.danger { border-left-color: var(--danger); }
-        .stat-box.warning { border-left-color: var(--warning); }
-        .stat-box.success { border-left-color: var(--success); }
-        .stat-box.info { border-left-color: #0ea5e9; }
-        .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-        .stat-value { font-size: 20px; font-weight: bold; margin-top: 4px; }
-
-        .main-grid { display: grid; grid-template-columns: 370px 1fr; gap: 18px; align-items: start; }
-        .card {
-            background: var(--card); padding: 18px; border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .card-title { margin: 0 0 15px 0; font-size: 17px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
-        .form-group { margin-bottom: 13px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 13px; color: #334155; }
-        input, select, textarea {
-            width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 7px;
-            font-size: 15px; color: var(--text); background: #fff;
-        }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-        textarea { resize: vertical; height: 80px; }
-
-        .quick-templates {
-            background: var(--primary-light); padding: 10px; border-radius: 8px; margin-bottom: 14px;
-            border: 1px dashed #93c5fd;
-        }
-        .quick-templates span { font-size: 12px; font-weight: bold; color: var(--primary); display: block; margin-bottom: 6px; }
-        .tpl-btns { display: flex; gap: 5px; flex-wrap: wrap; }
-        .tpl-btn {
-            background: white; border: 1px solid #bfdbfe; color: var(--primary);
-            padding: 6px 9px; border-radius: 5px; font-size: 12px; cursor: pointer; font-weight: 600;
-        }
-        .tpl-btn:hover { background: var(--secondary); color: white; }
-
-        .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
-        .filter-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-        .filter-btn {
-            padding: 7px 12px; border: 1px solid var(--border); background: white;
-            border-radius: 20px; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--text);
-        }
-        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-
-        .task-item {
-            border: 1px solid #e2e8f0; border-left: 5px solid var(--secondary);
-            padding: 14px; border-radius: 10px; margin-bottom: 12px; background: #fff;
-            transition: 0.2s;
-        }
-        .task-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-        .task-item.prio-high { border-left-color: var(--danger); }
-        .task-item.prio-medium { border-left-color: var(--warning); }
-        .task-item.prio-low { border-left-color: #0ea5e9; }
-        .task-item.overdue { background: #fef2f2; border-color: #fecaca; border-left-color: var(--danger); }
-        .task-item.completed { border-left-color: var(--success); background: #f8fafc; opacity: 0.8; }
-        .task-item.completed .task-title { text-decoration: line-through; color: var(--muted); }
-        .task-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-        .task-title { font-size: 16px; font-weight: bold; margin: 0; }
-        .badges { display: flex; gap: 6px; flex-wrap: wrap; }
-        .badge {
-            font-size: 11.5px; padding: 3px 8px; border-radius: 5px; font-weight: bold;
-            background: #e0e7ff; color: var(--primary);
-        }
-        .badge-prio-high { background: #fee2e2; color: #b91c1c; }
-        .badge-prio-medium { background: #fef3c7; color: #b45309; }
-        .badge-prio-low { background: #e0f2fe; color: #0369a1; }
-        .badge-repeat { background: #f3e8ff; color: #6b21a8; }
-        .task-meta {
-            font-size: 12.5px; color: #475569; margin-bottom: 8px;
-            display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
-        }
-        .amount-tag {
-            background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
-            padding: 2px 7px; border-radius: 5px; font-weight: bold;
-        }
-        .task-desc {
-            font-size: 13.5px; color: #334155; background: #f8fafc; padding: 10px;
-            border-radius: 7px; white-space: pre-wrap; margin-bottom: 10px; border: 1px solid #f1f5f9;
-        }
-        .task-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
-        .btn-sm { padding: 7px 11px; border: none; border-radius: 6px; cursor: pointer; font-size: 12.5px; font-weight: 600; }
-
-        .modal-backdrop {
-            position: fixed; inset: 0; background: rgba(15,23,42,0.6);
-            display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
-        }
-        .modal-box {
-            background: white; width: 100%; max-width: 500px; padding: 22px; border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
-        }
-        .setting-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 11px 0; border-bottom: 1px solid #f1f5f9; gap: 12px;
-        }
-        .setting-info strong { display: block; font-size: 14px; color: var(--text); }
-        .setting-info span { font-size: 12px; color: var(--muted); }
-        
-        .switch { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1;
-            transition: .3s; border-radius: 25px;
-        }
-        .slider:before {
-            position: absolute; content: ""; height: 19px; width: 19px; left: 3px; bottom: 3px;
-            background-color: white; transition: .3s; border-radius: 50%;
-        }
-        input:checked + .slider { background-color: var(--success); }
-        input:checked + .slider:before { transform: translateX(21px); }
-
-        @media (max-width: 950px) {
-            .main-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 600px) {
-            .app-wrapper { padding: 10px; }
-            header { padding: 14px; }
-            header h1 { font-size: 17px; }
-            .header-actions { width: 100%; justify-content: space-between; }
-            .header-actions .btn { flex: 1; justify-content: center; font-size: 12px; padding: 8px 6px; }
-            .form-row { grid-template-columns: 1fr; gap: 0; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .stat-box:last-child { grid-column: span 2; }
-            .task-actions .btn-sm { flex: 1; text-align: center; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Mühasib Pro — Ortaq iş mərkəzi</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#182235;--muted:#68778d;--line:#e3e9f1;--blue:#315efb;--green:#12845d;--red:#d94b5b;--amber:#b7791f;--shadow:0 8px 28px #1b2b4510}
+[data-theme=dark]{--bg:#0d1523;--card:#172235;--text:#eaf0f8;--muted:#a0aec0;--line:#2b3a50;--blue:#7894ff;--green:#42c99a;--red:#ff7786;--amber:#f0bd5d;--shadow:0 8px 28px #0003}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 10%,#5c7cff,transparent 34%),linear-gradient(135deg,#101827,#233c7d)}
+.authbox{width:min(430px,100%);background:#fff;color:#182235;padding:30px;border-radius:22px;box-shadow:0 24px 80px #0005}
+.logo{width:48px;height:48px;border-radius:15px;background:#315efb;color:#fff;display:grid;place-items:center;font-size:24px}
+.auth h1{margin:14px 0 4px}
+.auth p{color:#6b778b;margin:0 0 20px}
+.field{margin:12px 0}
+.field label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:5px;letter-spacing:.3px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);outline:none}
+.field textarea{min-height:80px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:var(--blue);color:white}
+.green{background:var(--green);color:white}
+.red{background:var(--red);color:white}
+.soft{background:var(--card);border:1px solid var(--line);color:var(--text)}
+.full{width:100%}
+.small{font-size:12px;padding:7px 10px}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1;border:0;padding:10px;border-radius:9px;background:#eef2f8;color:#536176;font-weight:700}
+.tabs button.active{background:#e2eaff;color:#2448cb}
+.shell{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:230px 1fr;gap:18px}
+.side,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.side{padding:16px;position:sticky;top:18px;height:calc(100vh - 36px);display:flex;flex-direction:column}
+.brand{font-size:17px;font-weight:850;padding:5px 5px 20px}
+.brand span{color:var(--blue)}
+.nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--muted);padding:11px;border-radius:9px;margin:3px 0;font-weight:700}
+.nav button.active,.nav button:hover{background:#315efb15;color:var(--blue)}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.main{min-width:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:4px 0 18px}
+.top h1{font-size:23px;margin:0}
+.top p{color:var(--muted);margin:3px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{padding:16px}
+.stat small{color:var(--muted);font-weight:700}
+.stat strong{display:block;font-size:26px;margin-top:6px}
+.panel{padding:17px;margin-bottom:14px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.panelhead h2{font-size:16px;margin:0}
+.muted{color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.toolbar input,.toolbar select{padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text)}
+.toolbar input{flex:1;min-width:190px}
+.toolbar select{min-width:140px}
+.task{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:13px;margin:9px 0}
+.task.high{border-left-color:var(--red)}
+.task.medium{border-left-color:var(--amber)}
+.task.completed{border-left-color:var(--green);opacity:.78}
+.tasktop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tasktitle{font-weight:800;font-size:14px}
+.pills{display:flex;gap:5px;flex-wrap:wrap}
+.pill{font-size:10px;font-weight:800;border-radius:7px;padding:4px 7px;background:#e8edff;color:#3152c5}
+.pill.red{background:#ffe7ea;color:#b92e40}
+.pill.amber{background:#fff1d4;color:#8e5b0c}
+.pill.green{background:#def8ec;color:#08744d}
+.meta{font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.desc{white-space:pre-wrap;background:var(--bg);padding:9px;border-radius:8px;margin:8px 0;font-size:12px}
+.taskactions{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}
+.page{display:none}
+.page.active{display:block}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:12px}
+th{font-size:10px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#07101dcc;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modalbox{background:var(--card);color:var(--text);width:min(650px,100%);max-height:92vh;overflow:auto;padding:21px;border-radius:17px}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modalhead h2{margin:0;font-size:18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.span2{grid-column:span 2}
+.toast{position:fixed;right:18px;bottom:18px;background:#172235;color:#fff;padding:12px 16px;border-radius:10px;z-index:100;display:none}
+.toast.show{display:block}
+.live{font-size:11px;color:var(--green);font-weight:800}
+.activity{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.activity:last-child{border:0}
+@media(max-width:900px){
+.shell{grid-template-columns:1fr;padding:10px}
+.side{height:auto;position:static}
+.nav{display:flex;overflow:auto;gap:4px}
+.nav button{white-space:nowrap;width:auto}
+.sidefoot{display:none}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.top{align-items:flex-start;flex-direction:column}
+.top h1{font-size:20px}
+.actions{width:100%}
+.actions .btn{flex:1}
+.formgrid{grid-template-columns:1fr}
+.span2{grid-column:auto}
+.panel{padding:13px}
+}
+</style>
 </head>
 <body>
 
-<div id="authScreen" class="auth-wrapper">
-    <div class="auth-card">
-        <div class="auth-header">
-            <h1 id="authAppTitle">📊 Mühasib Pro</h1>
-            <p>Şəxsi İş, Hesabat və Müştəri Planlayıcısı</p>
-        </div>
-        <div class="auth-tabs">
-            <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Daxil Ol</div>
-            <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Yeni Hesab Yarat</div>
-        </div>
-        <div id="authMsg" class="auth-msg"></div>
-        <div id="loginForm">
-            <div class="form-group">
-                <label>İstifadəçi adı</label>
-                <input type="text" id="loginUser" placeholder="İstifadəçi adınızı yazın">
-            </div>
-            <div class="form-group">
-                <label>Şifrə</label>
-                <input type="password" id="loginPass" placeholder="Şifrənizi yazın">
-            </div>
-            <button type="button" onclick="doLogin()" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:15px;">
-                🔐 Səhifəmə Daxil Ol
-            </button>
-        </div>
-        <div id="registerForm" style="display:none;">
-            <div class="form-group">
-                <label>Ad və Soyadınız</label>
-                <input type="text" id="regFullName" placeholder="Məs: Əli Məmmədov">
-            </div>
-            <div class="form-group">
-                <label>İstifadəçi adı (Login)</label>
-                <input type="text" id="regUser" placeholder="Məs: eli_muhasib">
-            </div>
-            <div class="form-group">
-                <label>Şifrə</label>
-                <input type="password" id="regPass" placeholder="Ən azı 4 simvol">
-            </div>
-            <div class="form-group">
-                <label>Şifrəni təsdiqləyin</label>
-                <input type="password" id="regPassConfirm" placeholder="Şifrəni təkrar yazın">
-            </div>
-            <button type="button" onclick="doRegister()" class="btn btn-success" style="width:100%; justify-content:center; padding:12px; font-size:15px;">
-                ✅ Hesab Yarat və Başla
-            </button>
-        </div>
-    </div>
+<section id="auth" class="auth">
+<div class="authbox">
+<div class="logo">▦</div>
+<h1>Mühasib Pro</h1>
+<p>Şirkətin ortaq iş idarəetmə sistemi</p>
+
+<div class="tabs">
+<button id="tabLogin" class="active" onclick="authTab('login')">Daxil ol</button>
+<button id="tabRegister" onclick="authTab('register')">Qeydiyyat</button>
 </div>
 
-<div id="appScreen" class="app-wrapper">
-    <div class="container">
-        <header>
-            <div>
-                <h1 id="mainAppTitle">📊 Mühasib İş və Hesabat Planlayıcısı</h1>
-                <div class="user-info">👤 İstifadəçi: <strong id="currentUserDisplay"></strong></div>
-            </div>
-            <div class="header-actions">
-                <button type="button" class="btn btn-light" onclick="openAdminAuthModal()">⚙️ Ayarlar (Admin)</button>
-                <button type="button" class="btn btn-warning" onclick="requestNotificationPermission()">🔔 Bildiriş</button>
-                <button type="button" class="btn btn-success" id="btnExportCSV" onclick="exportToCSV()">📥 Excel</button>
-                <button type="button" class="btn btn-light" onclick="openBackupModal()">💾 Nüsxə</button>
-                <button type="button" class="btn btn-danger" onclick="logout()">🚪 Çıxış</button>
-            </div>
-        </header>
+<div id="authMsg" class="muted"></div>
 
-        <div class="stats-grid" id="statsGridBox">
-            <div class="stat-box">
-                <div class="stat-label">Ümumi Tapşırıqlar</div>
-                <div class="stat-value" id="statTotal">0</div>
-            </div>
-            <div class="stat-box warning">
-                <div class="stat-label">Gözləyən İşlər</div>
-                <div class="stat-value" id="statPending">0</div>
-            </div>
-            <div class="stat-box danger">
-                <div class="stat-label">Vaxtı Keçənlər</div>
-                <div class="stat-value" id="statOverdue">0</div>
-            </div>
-            <div class="stat-box success">
-                <div class="stat-label">Tamamlananlar</div>
-                <div class="stat-value" id="statCompleted">0</div>
-            </div>
-            <div class="stat-box info" id="statAmountBox">
-                <div class="stat-label">Gözləyən Ödəniş Cəmi</div>
-                <div class="stat-value" id="statAmount">0.00 ₼</div>
-            </div>
-        </div>
-
-        <div class="main-grid">
-            <div class="card">
-                <h3 class="card-title">
-                    <span id="formTitle">➕ Yeni Tapşırıq / Not</span>
-                    <button type="button" id="cancelEditBtn" class="btn btn-sm btn-outline" style="display:none;" onclick="resetForm()">Ləğv et</button>
-                </h3>
-                <div class="quick-templates" id="quickTemplatesBox">
-                    <span>⚡ Sürətli Hesabat Şablonları (Klikləyin):</span>
-                    <div class="tpl-btns">
-                        <button type="button" class="tpl-btn" onclick="applyTemplate('ƏDV Bəyannaməsi', 'Vergi Bəyannaməsi', 20)">ƏDV (Ayın 20-si)</button>
-                        <button type="button" class="tpl-btn" onclick="applyTemplate('Vahid Bəyannamə (DSMF / ÖMV)', 'DSMF / İşsizlik / İTS', 20)">Vahid Bəy. (20-si)</button>
-                        <button type="button" class="tpl-btn" onclick="applyTemplate('Sadələşdirilmiş Vergi', 'Vergi Bəyannaməsi', 20)">Sadələşdirilmiş</button>
-                        <button type="button" class="tpl-btn" onclick="applyTemplate('Statistika Hesabatı', 'Statistika', 15)">Statistika (15-i)</button>
-                        <button type="button" class="tpl-btn" onclick="applyTemplate('Əmək Haqqı Hesablanması', 'Əmək haqqı / Kadr', 28)">Əmək Haqqı</button>
-                    </div>
-                </div>
-                <form id="taskForm" onsubmit="saveTask(event)">
-                    <input type="hidden" id="editTaskId">
-                    <div class="form-group">
-                        <label>Müştəri / Şirkət Adı (və ya VÖEN) *</label>
-                        <input type="text" id="client" list="clientHistory" placeholder="Məs: ABC MMC (1234567891)" required>
-                        <datalist id="clientHistory"></datalist>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Kateqoriya</label>
-                            <select id="category">
-                                <option value="Vergi Bəyannaməsi">Vergi Bəyannaməsi</option>
-                                <option value="DSMF / İşsizlik / İTS">DSMF / İşsizlik / İTS</option>
-                                <option value="Statistika">Statistika Hesabatı</option>
-                                <option value="Əmək haqqı / Kadr">Əmək haqqı / Kadr</option>
-                                <option value="Bank / Ödəniş">Bank / Ödəniş</option>
-                                <option value="E-Qaimə / Müqavilə">E-Qaimə / Müqavilə</option>
-                                <option value="Digər">Digər qeyd</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Vaciblik Dərəcəsi</label>
-                            <select id="priority">
-                                <option value="high">🔴 Yüksək (Təcili)</option>
-                                <option value="medium" selected>🟡 Orta</option>
-                                <option value="low">🔵 Aşağı</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>İşin Başlığı *</label>
-                        <input type="text" id="title" placeholder="Məs: Noyabr ayı ƏDV bəyannaməsi" required>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Son Tarix və Bildiriş Saatı *</label>
-                            <input type="datetime-local" id="dueDate" required>
-                        </div>
-                        <div class="form-group" id="amountFieldGroup">
-                            <label>Məbləğ (AZN - istəyə bağlı)</label>
-                            <input type="number" step="0.01" id="amount" placeholder="0.00">
-                        </div>
-                    </div>
-                    <div class="form-group" id="repeatFieldGroup">
-                        <label>Təkrarlanma (Bitdikdə avtomatik növbəti ayı yaratsın?)</label>
-                        <select id="repeat">
-                            <option value="none">Təkrarlanmasın (Birdəfəlik)</option>
-                            <option value="monthly">Hər ay təkrarlansın (+1 ay)</option>
-                            <option value="quarterly">Hər rüb təkrarlansın (+3 ay)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Detallı Məlumat / Qeydlər</label>
-                        <textarea id="details" placeholder="Sənəd nömrələri, vergi kodu, bank rekvizitləri, yoxlanılacaq qeydlər..."></textarea>
-                    </div>
-                    <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:15px;">
-                        💾 Qeydi Yadda Saxla
-                    </button>
-                </form>
-            </div>
-
-            <div class="card">
-                <div class="toolbar">
-                    <div class="filter-row">
-                        <button type="button" class="filter-btn active" onclick="setFilter('all', this)">Hamısı</button>
-                        <button type="button" class="filter-btn" onclick="setFilter('pending', this)">Gözləyənlər</button>
-                        <button type="button" class="filter-btn" onclick="setFilter('today', this)">Bu gün</button>
-                        <button type="button" class="filter-btn" onclick="setFilter('overdue', this)">Vaxtı keçənlər</button>
-                        <button type="button" class="filter-btn" onclick="setFilter('completed', this)">Bitənlər</button>
-                    </div>
-                    <div class="filter-row">
-                        <input type="text" id="searchInput" placeholder="🔍 Müştəri, VÖEN, başlıq və ya detal axtar..." onkeyup="renderTasks()" style="flex: 2; min-width: 180px;">
-                        <select id="categoryFilter" onchange="renderTasks()" style="flex: 1; min-width: 140px;">
-                            <option value="ALL">Bütün Kateqoriyalar</option>
-                            <option value="Vergi Bəyannaməsi">Vergi Bəyannaməsi</option>
-                            <option value="DSMF / İşsizlik / İTS">DSMF / İşsizlik / İTS</option>
-                            <option value="Statistika">Statistika Hesabatı</option>
-                            <option value="Əmək haqqı / Kadr">Əmək haqqı / Kadr</option>
-                            <option value="Bank / Ödəniş">Bank / Ödəniş</option>
-                            <option value="E-Qaimə / Müqavilə">E-Qaimə / Müqavilə</option>
-                            <option value="Digər">Digər qeyd</option>
-                        </select>
-                    </div>
-                </div>
-                <div id="taskList"></div>
-            </div>
-        </div>
-    </div>
+<div id="loginPane">
+<div class="field">
+<label>E-POÇT</label>
+<input id="loginEmail" type="email" autocomplete="username" placeholder="name@company.az">
+</div>
+<div class="field">
+<label>ŞİFRƏ</label>
+<input id="loginPassword" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+</div>
+<button class="btn primary full" onclick="login()">Daxil ol</button>
 </div>
 
-<div id="adminPinModal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:360px;">
-        <h3 style="margin-top:0; color:var(--primary);">🔒 Admin Girişi</h3>
-        <div class="form-group">
-            <input type="password" id="adminPinInput" placeholder="Admin kodunu daxil edin" style="text-align:center; font-size:18px;">
-        </div>
-        <div id="adminPinError" style="color:var(--danger); font-size:13px; margin-bottom:10px; display:none;">❌ Yanlış kod!</div>
-        <div style="display:flex; gap:8px;">
-            <button type="button" onclick="checkAdminPin()" class="btn btn-primary" style="flex:1; justify-content:center;">Daxil Ol</button>
-            <button type="button" class="btn btn-outline" onclick="closeModal('adminPinModal')">Ləğv et</button>
-        </div>
-    </div>
+<div id="registerPane" class="hidden">
+<div class="field">
+<label>AD SOYAD</label>
+<input id="regName" placeholder="Ad Soyad">
+</div>
+<div class="field">
+<label>E-POÇT</label>
+<input id="regEmail" type="email" placeholder="name@company.az">
+</div>
+<div class="field">
+<label>ŞİFRƏ (ən azı 8 simvol)</label>
+<input id="regPassword" type="password" autocomplete="new-password">
+</div>
+<button class="btn primary full" onclick="register()">Hesab yarat</button>
+<p class="muted" style="font-size:11px">Qeydiyyatdan sonra admin istifadəçisi Supabase panelində əməkdaşı təsdiqləyə bilər.</p>
 </div>
 
-<div id="adminSettingsModal" class="modal-backdrop">
-    <div class="modal-box">
-        <h3 style="margin-top:0; color:var(--primary); display:flex; justify-content:space-between;">
-            <span>⚙️ Sistem Ayarları</span>
-            <button type="button" class="btn-sm btn-outline" onclick="closeModal('adminSettingsModal')">✕</button>
-        </h3>
-        <div class="form-group">
-            <label>Proqram Başlığı</label>
-            <input type="text" id="cfgAppTitle">
-        </div>
-        <div class="setting-row">
-            <div class="setting-info"><strong>📊 Statistika Paneli</strong><span>Üst statistika qutuları</span></div>
-            <label class="switch"><input type="checkbox" id="cfgShowStats"><span class="slider"></span></label>
-        </div>
-        <div class="setting-row">
-            <div class="setting-info"><strong>⚡ Sürətli Şablonlar</strong><span>ƏDV, DSMF hazır düymələr</span></div>
-            <label class="switch"><input type="checkbox" id="cfgShowTemplates"><span class="slider"></span></label>
-        </div>
-        <div class="setting-row">
-            <div class="setting-info"><strong>💰 Məbləğ (AZN) Bölməsi</strong><span>Məbləğ və cəmi sahəsi</span></div>
-            <label class="switch"><input type="checkbox" id="cfgShowAmount"><span class="slider"></span></label>
-        </div>
-        <div class="setting-row">
-            <div class="setting-info"><strong>🔄 Avtomatik Təkrarlanma</strong><span>Aylıq/Rüblük seçimi</span></div>
-            <label class="switch"><input type="checkbox" id="cfgShowRepeat"><span class="slider"></span></label>
-        </div>
-        <div class="setting-row">
-            <div class="setting-info"><strong>🔔 Səs Siqnalı</strong><span>Xəbərdarlıq səsi</span></div>
-            <label class="switch"><input type="checkbox" id="cfgEnableSound"><span class="slider"></span></label>
-        </div>
-        <div class="setting-row">
-            <div class="setting-info"><strong>📥 Excel Düyməsi</strong><span>CSV ixrac düyməsi</span></div>
-            <label class="switch"><input type="checkbox" id="cfgShowExport"><span class="slider"></span></label>
-        </div>
-        <div class="setting-row">
-            <div class="setting-info"><strong>👥 Yeni Qeydiyyat</strong><span>Yeni hesab yaratma icazəsi</span></div>
-            <label class="switch"><input type="checkbox" id="cfgAllowRegister"><span class="slider"></span></label>
-        </div>
-        <div class="form-group" style="margin-top:10px;">
-            <label>🔑 Yeni Admin Kodu (Dəyişmək üçün)</label>
-            <input type="password" id="cfgNewPin" placeholder="Boş buraxsanız mövcud kod qalacaq">
-        </div>
-        <div class="form-group">
-            <label>☁️ Uzaqdan Güncəlləmə Linki (JSON URL)</label>
-            <input type="url" id="cfgRemoteUrl" placeholder="https://.../config.json">
-        </div>
-        <div style="display:flex; gap:8px; margin-top:14px;">
-            <button type="button" class="btn btn-success" style="flex:1; justify-content:center;" onclick="saveAdminSettings()">✅ Yadda Saxla</button>
-            <button type="button" class="btn btn-outline" onclick="exportConfigJSON()">📤 JSON Kopyala</button>
-        </div>
-    </div>
+<div class="field">
+<label>SUPABASE PROJECT URL</label>
+<input id="projectUrl" placeholder="https://xxxx.supabase.co">
+</div>
+<div class="field">
+<label>SUPABASE ANON / PUBLISHABLE KEY</label>
+<input id="anonKey" placeholder="eyJ... və ya sb_publishable_...">
+</div>
+<button class="btn soft full" onclick="saveConfig()">Bağlantı parametrlərini yadda saxla</button>
+</div>
+</section>
+
+<section id="app" class="hidden">
+<div class="shell">
+<aside class="side">
+<div class="brand">▦ <span>Mühasib</span> Pro</div>
+<nav class="nav">
+<button class="active" data-page="dashboard" onclick="page('dashboard',this)">▦ İcmal</button>
+<button data-page="tasks" onclick="page('tasks',this)">☷ Bütün işlər</button>
+<button data-page="clients" onclick="page('clients',this)">♙ Müştərilər</button>
+<button data-page="activity" onclick="page('activity',this)">◷ Əməliyyat tarixçəsi</button>
+</nav>
+<div class="sidefoot">
+<strong id="sideName">Əməkdaş</strong>
+<div class="muted" id="sideEmail" style="font-size:11px"></div>
+<button class="btn soft full small" style="margin-top:12px" onclick="logout()">Çıxış</button>
+</div>
+</aside>
+
+<main class="main">
+<div class="top">
+<div>
+<h1 id="pageTitle">İcmal</h1>
+<p>Şirkətin bütün işləri bir məkanda <span class="live">● Canlı sinxronizasiya</span></p>
+</div>
+<div class="actions">
+<button class="btn soft" onclick="toggleTheme()">◐ Görünüş</button>
+<button class="btn primary" onclick="openTask()">＋ Yeni iş</button>
+</div>
 </div>
 
-<div id="backupModal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:420px;">
-        <h3 style="margin-top:0; color:var(--primary);">💾 Ehtiyat Nüsxə</h3>
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
-            <button type="button" class="btn btn-primary" style="justify-content:center;" onclick="downloadBackup()">⬇️ Fayl Yüklə (.json)</button>
-            <label class="btn btn-outline" style="justify-content:center; cursor:pointer;">
-                ⬆️ Fayldan Bərpa Et
-                <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="restoreBackup(event)">
-            </label>
-            <button type="button" class="btn btn-danger" style="justify-content:center;" onclick="closeModal('backupModal')">Bağla</button>
-        </div>
-    </div>
+<section id="dashboardPage" class="page active">
+<div class="stats">
+<div class="stat"><small>Ümumi işlər</small><strong id="nAll">0</strong></div>
+<div class="stat"><small>Yeni işlər</small><strong id="nNew">0</strong></div>
+<div class="stat"><small>İcradadır</small><strong id="nDoing">0</strong></div>
+<div class="stat"><small>Tamamlanıb</small><strong id="nDone">0</strong></div>
 </div>
+<div class="panel">
+<div class="panelhead"><h2>Diqqət tələb edən işlər</h2><span class="muted" id="summaryText"></span></div>
+<div id="dashboardTasks"></div>
+</div>
+<div class="panel">
+<div class="panelhead"><h2>Əməkdaşlar üzrə icra</h2></div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Əməkdaş</th><th>Üzərində olan iş</th><th>Tamamladığı iş</th></tr></thead>
+<tbody id="staffStats"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="tasksPage" class="page">
+<div class="panel">
+<div class="panelhead"><h2>Ortaq iş siyahısı</h2><span class="muted" id="taskCount">0 iş</span></div>
+<div class="toolbar">
+<input id="search" placeholder="Müştəri, VÖEN və ya iş axtar..." oninput="render()">
+<select id="statusFilter" onchange="render()">
+<option value="">Bütün statuslar</option>
+<option value="new">Yeni</option>
+<option value="in_progress">İcradadır</option>
+<option value="completed">Tamamlanıb</option>
+</select>
+<select id="categoryFilter" onchange="render()">
+<option value="">Bütün kateqoriyalar</option>
+<option>Vergi bəyannaməsi</option>
+<option>DSMF / İşsizlik / İTS</option>
+<option>Statistika</option>
+<option>Əmək haqqı / Kadr</option>
+<option>Bank / Ödəniş</option>
+<option>E-Qaimə / Müqavilə</option>
+<option>Digər</option>
+</select>
+</div>
+<div id="taskList"></div>
+</div>
+</section>
+
+<section id="clientsPage" class="page">
+<div class="panel">
+<div class="panelhead">
+<h2>Ortaq müştəri bazası</h2>
+<button class="btn primary small" onclick="openClient()">＋ Müştəri əlavə et</button>
+</div>
+<div class="toolbar">
+<input id="clientSearch" placeholder="Müştəri və ya VÖEN axtar..." oninput="renderClients()">
+</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Müştəri</th><th>VÖEN</th><th>Telefon</th><th>Qeydiyyat</th></tr></thead>
+<tbody id="clientRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="activityPage" class="page">
+<div class="panel">
+<div class="panelhead"><h2>Son əməliyyatlar</h2><span class="muted">İşlərin dəyişiklik tarixçəsi</span></div>
+<div id="activityList"></div>
+</div>
+</section>
+</main>
+</div>
+</section>
+
+<div id="taskModal" class="modal">
+<div class="modalbox">
+<div class="modalhead">
+<h2>Yeni iş qeydiyyatı</h2>
+<button class="btn soft small" onclick="closeModal('taskModal')">✕</button>
+</div>
+<form onsubmit="createTask(event)">
+<div class="formgrid">
+<div class="field span2">
+<label>MÜŞTƏRİ / ŞİRKƏT *</label>
+<input id="tClient" required list="clientNames" placeholder="Şirkətin adı">
+<datalist id="clientNames"></datalist>
+</div>
+<div class="field">
+<label>VÖEN</label>
+<input id="tVoen" maxlength="10" inputmode="numeric">
+</div>
+<div class="field">
+<label>KATEQORİYA</label>
+<select id="tCategory">
+<option>Vergi bəyannaməsi</option>
+<option>DSMF / İşsizlik / İTS</option>
+<option>Statistika</option>
+<option>Əmək haqqı / Kadr</option>
+<option>Bank / Ödəniş</option>
+<option>E-Qaimə / Müqavilə</option>
+<option>Digər</option>
+</select>
+</div>
+<div class="field span2">
+<label>İŞİN BAŞLIĞI *</label>
+<input id="tTitle" required placeholder="Məs: Noyabr ayı ƏDV bəyannaməsi">
+</div>
+<div class="field">
+<label>SON TARİX</label>
+<input id="tDue" type="datetime-local">
+</div>
+<div class="field">
+<label>VACİBLİK</label>
+<select id="tPriority">
+<option value="high">Yüksək</option>
+<option value="medium" selected>Orta</option>
+<option value="low">Aşağı</option>
+</select>
+</div>
+<div class="field span2">
+<label>ƏLAVƏ QEYD</label>
+<textarea id="tDetails" placeholder="İş barədə məlumat..."></textarea>
+</div>
+</div>
+<p class="muted" style="font-size:11px">Qeyd edən istifadəçi sistem tərəfindən avtomatik müəyyən edilir. İşi sonradan istənilən əməkdaş öz üzərinə götürə bilər.</p>
+<div style="display:flex;justify-content:flex-end;gap:8px">
+<button type="button" class="btn soft" onclick="closeModal('taskModal')">Ləğv et</button>
+<button class="btn primary">İşi ortaq siyahıya əlavə et</button>
+</div>
+</form>
+</div>
+</div>
+
+<div id="clientModal" class="modal">
+<div class="modalbox" style="max-width:480px">
+<div class="modalhead">
+<h2>Yeni müştəri</h2>
+<button class="btn soft small" onclick="closeModal('clientModal')">✕</button>
+</div>
+<form onsubmit="createClient(event)">
+<div class="field"><label>ŞİRKƏT / MÜŞTƏRİ ADI *</label><input id="cName" required></div>
+<div class="field"><label>VÖEN</label><input id="cVoen" maxlength="10" inputmode="numeric"></div>
+<div class="field"><label>TELEFON</label><input id="cPhone"></div>
+<div class="field"><label>QEYD</label><textarea id="cNote"></textarea></div>
+<button class="btn primary full">Yadda saxla</button>
+</form>
+</div>
+</div>
+
+<div id="toast" class="toast"></div>
 
 <script>
-    const DEF_CFG = {
-        appTitle: '📊 Mühasib İş və Hesabat Planlayıcısı',
-        showStats: true,
-        showTemplates: true,
-        showAmount: true,
-        showRepeat: true,
-        enableSound: true,
-        showExport: true,
-        allowRegister: true,
-        adminPin: '1963',
-        remoteConfigUrl: ''
-    };
+const $=id=>document.getElementById(id);
+let sb=null,user=null,profile=null,tasks=[],clients=[],activities=[],channel=null;
+const CFG='mpro_supabase_config';
 
-    function getCfg() {
-        try {
-            return { ...DEF_CFG, ...(JSON.parse(localStorage.getItem('mPro_cfg')) || {}) };
-        } catch (e) {
-            return DEF_CFG;
-        }
-    }
+function toast(s){
+$('toast').textContent=s;
+$('toast').classList.add('show');
+setTimeout(()=>$('toast').classList.remove('show'),2800);
+}
 
-    function applyCfg() {
-        const c = getCfg();
-        document.getElementById('mainAppTitle').textContent = c.appTitle;
-        document.getElementById('authAppTitle').textContent = c.appTitle;
-        document.title = c.appTitle;
-        document.getElementById('statsGridBox').style.display = c.showStats ? 'grid' : 'none';
-        document.getElementById('quickTemplatesBox').style.display = c.showTemplates ? 'block' : 'none';
-        document.getElementById('amountFieldGroup').style.display = c.showAmount ? 'block' : 'none';
-        document.getElementById('statAmountBox').style.display = c.showAmount ? 'block' : 'none';
-        document.getElementById('repeatFieldGroup').style.display = c.showRepeat ? 'block' : 'none';
-        document.getElementById('btnExportCSV').style.display = c.showExport ? 'inline-flex' : 'none';
-        document.getElementById('tabRegister').style.display = c.allowRegister ? 'block' : 'none';
-        if (!c.allowRegister) switchAuthTab('login');
-    }
+function esc(s=''){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
-    async function syncRemote() {
-        const c = getCfg();
-        if (!c.remoteConfigUrl) return;
-        try {
-            const r = await fetch(c.remoteConfigUrl + '?t=' + Date.now());
-            if (r.ok) {
-                const d = await r.json();
-                localStorage.setItem('mPro_cfg', JSON.stringify({ ...c, ...d, adminPin: c.adminPin }));
-                applyCfg();
-            }
-        } catch (e) {}
-    }
+function config(){
+try{return JSON.parse(localStorage.getItem(CFG)||'{}')}
+catch{return {}}
+}
 
-    function openAdminAuthModal() {
-        document.getElementById('adminPinInput').value = '';
-        document.getElementById('adminPinError').style.display = 'none';
-        document.getElementById('adminPinModal').style.display = 'flex';
-        setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
-    }
+function saveConfig(){
+const url=$('projectUrl').value.trim();
+const key=$('anonKey').value.trim();
+if(!url.startsWith('https://')||!key)return toast('Project URL və anon key daxil edin');
+localStorage.setItem(CFG,JSON.stringify({url,key}));
+connect();
+}
 
-    function checkAdminPin() {
-        const v = document.getElementById('adminPinInput').value.trim();
-        if (v === getCfg().adminPin) {
-            closeModal('adminPinModal');
-            openAdminSettingsModal();
-        } else {
-            document.getElementById('adminPinError').style.display = 'block';
-        }
-    }
+function authTab(t){
+$('loginPane').classList.toggle('hidden',t!=='login');
+$('registerPane').classList.toggle('hidden',t!=='register');
+$('tabLogin').classList.toggle('active',t==='login');
+$('tabRegister').classList.toggle('active',t==='register');
+$('authMsg').textContent='';
+}
 
-    function openAdminSettingsModal() {
-        const c = getCfg();
-        document.getElementById('cfgAppTitle').value = c.appTitle;
-        document.getElementById('cfgShowStats').checked = c.showStats;
-        document.getElementById('cfgShowTemplates').checked = c.showTemplates;
-        document.getElementById('cfgShowAmount').checked = c.showAmount;
-        document.getElementById('cfgShowRepeat').checked = c.showRepeat;
-        document.getElementById('cfgEnableSound').checked = c.enableSound;
-        document.getElementById('cfgShowExport').checked = c.showExport;
-        document.getElementById('cfgAllowRegister').checked = c.allowRegister;
-        document.getElementById('cfgRemoteUrl').value = c.remoteConfigUrl || '';
-        document.getElementById('cfgNewPin').value = '';
-        document.getElementById('adminSettingsModal').style.display = 'flex';
-    }
+async function connect(){
+const c=config();
+if(!c.url||!c.key){
+$('projectUrl').value=c.url||'';
+$('anonKey').value=c.key||'';
+return;
+}
+try{
+sb=window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:true}});
+const {data,error}=await sb.auth.getSession();
+if(error)throw error;
+if(data.session)await startApp(data.session.user);
+}catch(e){
+$('authMsg').textContent='Bağlantı xətası: '+e.message;
+}
+}
 
-    function saveAdminSettings() {
-        const cur = getCfg();
-        const np = document.getElementById('cfgNewPin').value.trim();
-        if (np && np.length < 4) {
-            alert('Kod ən azı 4 simvol olmalıdır!');
-            return;
-        }
-        const u = {
-            appTitle: document.getElementById('cfgAppTitle').value.trim() || DEF_CFG.appTitle,
-            showStats: document.getElementById('cfgShowStats').checked,
-            showTemplates: document.getElementById('cfgShowTemplates').checked,
-            showAmount: document.getElementById('cfgShowAmount').checked,
-            showRepeat: document.getElementById('cfgShowRepeat').checked,
-            enableSound: document.getElementById('cfgEnableSound').checked,
-            showExport: document.getElementById('cfgShowExport').checked,
-            allowRegister: document.getElementById('cfgAllowRegister').checked,
-            remoteConfigUrl: document.getElementById('cfgRemoteUrl').value.trim(),
-            adminPin: np.length >= 4 ? np : cur.adminPin
-        };
-        localStorage.setItem('mPro_cfg', JSON.stringify(u));
-        applyCfg();
-        renderTasks();
-        closeModal('adminSettingsModal');
-        alert('✅ Ayarlar yadda saxlanıldı!');
-    }
+async function login(){
+if(!sb)return toast('Əvvəl Supabase bağlantı parametrlərini daxil edin');
+const {data,error}=await sb.auth.signInWithPassword({
+email:$('loginEmail').value.trim(),
+password:$('loginPassword').value
+});
+if(error)return $('authMsg').textContent=error.message;
+await startApp(data.user);
+}
 
-    function exportConfigJSON() {
-        const c = { ...getCfg() };
-        delete c.adminPin;
-        prompt('JSON Kodu:', JSON.stringify(c));
-    }
+async function register(){
+if(!sb)return toast('Əvvəl Supabase bağlantı parametrlərini daxil edin');
+const name=$('regName').value.trim();
+const email=$('regEmail').value.trim();
+const password=$('regPassword').value;
+if(!name||password.length<8)return $('authMsg').textContent='Ad və ən azı 8 simvolluq şifrə daxil edin';
+const {data,error}=await sb.auth.signUp({
+email,password,options:{data:{full_name:name}}
+});
+if(error)return $('authMsg').textContent=error.message;
+if(data.session)await startApp(data.user);
+else $('authMsg').textContent='Qeydiyyat yaradıldı. E-poçt təsdiqi tələb olunursa, məktubdakı linkə daxil olun.';
+}
 
-    function closeModal(id) {
-        document.getElementById(id).style.display = 'none';
-    }
+async function startApp(u){
+user=u;
+const {data:prof,error}=await sb.from('profiles').select('*').eq('id',u.id).single();
+if(error){
+$('authMsg').textContent='Profil tapılmadı. SQL quraşdırmasını yoxlayın: '+error.message;
+return;
+}
+profile=prof;
+$('auth').classList.add('hidden');
+$('app').classList.remove('hidden');
+$('sideName').textContent=prof.full_name;
+$('sideEmail').textContent=u.email;
+await loadAll();
+subscribe();
+page('dashboard');
+}
 
-    let currentUser = null;
-    let tasks = [];
-    let currentFilter = 'all';
+async function logout(){
+if(channel)await sb.removeChannel(channel);
+await sb.auth.signOut();
+user=null;
+$('app').classList.add('hidden');
+$('auth').classList.remove('hidden');
+}
 
-    function getUsers() {
-        let u = {};
-        try {
-            u = JSON.parse(localStorage.getItem('mPro_users')) || {};
-        } catch (e) {}
-        if (!u['admin']) {
-            u['admin'] = { fullName: 'Admin Mühasib', pass: '1963' };
-            localStorage.setItem('mPro_users', JSON.stringify(u));
-        }
-        return u;
-    }
+async function loadAll(){
+const [t,c,a]=await Promise.all([
+sb.from('tasks').select('*,creator:profiles!tasks_created_by_fkey(full_name),assignee:profiles!tasks_assigned_to_fkey(full_name),finisher:profiles!tasks_completed_by_fkey(full_name)').order('created_at',{ascending:false}),
+sb.from('clients').select('*,creator:profiles!clients_created_by_fkey(full_name)').order('name'),
+sb.from('activity_log').select('*,actor:profiles!activity_log_actor_id_fkey(full_name)').order('created_at',{ascending:false}).limit(100)
+]);
+if(t.error||c.error||a.error){
+toast((t.error||c.error||a.error).message);
+return;
+}
+tasks=t.data;
+clients=c.data;
+activities=a.data;
+renderAll();
+}
 
-    function switchAuthTab(tab) {
-        const m = document.getElementById('authMsg');
-        m.className = 'auth-msg';
-        m.textContent = '';
-        const isL = (tab === 'login');
-        document.getElementById('tabLogin').classList.toggle('active', isL);
-        document.getElementById('tabRegister').classList.toggle('active', !isL);
-        document.getElementById('loginForm').style.display = isL ? 'block' : 'none';
-        document.getElementById('registerForm').style.display = isL ? 'none' : 'block';
-    }
+function subscribe(){
+if(channel)sb.removeChannel(channel);
+channel=sb.channel('company-shared-work')
+.on('postgres_changes',{event:'*',schema:'public',table:'tasks'},()=>loadAll())
+.on('postgres_changes',{event:'*',schema:'public',table:'clients'},()=>loadAll())
+.on('postgres_changes',{event:'*',schema:'public',table:'activity_log'},()=>loadAll())
+.subscribe();
+}
 
-    function showMsg(t, type) {
-        const m = document.getElementById('authMsg');
-        m.textContent = t;
-        m.className = 'auth-msg ' + type;
-    }
+function page(p,el){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+$(p+'Page').classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+$('pageTitle').textContent=({dashboard:'İcmal',tasks:'Bütün işlər',clients:'Müştərilər',activity:'Əməliyyat tarixçəsi'})[p];
+if(p==='tasks')render();
+if(p==='clients')renderClients();
+if(p==='activity')renderActivity();
+}
 
-    function doRegister() {
-        const fn = document.getElementById('regFullName').value.trim();
-        const un = document.getElementById('regUser').value.trim().toLowerCase();
-        const p1 = document.getElementById('regPass').value;
-        const p2 = document.getElementById('regPassConfirm').value;
-        if (!fn || !un || p1.length < 4) {
-            showMsg('Bütün xanaları doldurun (şifrə min. 4 simvol)!', 'error');
-            return;
-        }
-        if (p1 !== p2) {
-            showMsg('Şifrələr uyğun gəlmir!', 'error');
-            return;
-        }
-        const u = getUsers();
-        if (u[un]) {
-            showMsg('Bu istifadəçi adı artıq var!', 'error');
-            return;
-        }
-        u[un] = { fullName: fn, pass: p1 };
-        localStorage.setItem('mPro_users', JSON.stringify(u));
-        switchAuthTab('login');
-        document.getElementById('loginUser').value = un;
-        document.getElementById('loginPass').value = p1;
-        showMsg('Hesab yaradıldı! İndi "Səhifəmə Daxil Ol" basın.', 'success');
-    }
+function closeModal(id){$(id).classList.remove('open')}
 
-    function doLogin() {
-        const un = document.getElementById('loginUser').value.trim().toLowerCase();
-        const p = document.getElementById('loginPass').value;
-        const u = getUsers();
-        if (!u[un] || u[un].pass !== p) {
-            showMsg('İstifadəçi adı və ya şifrə səhvdir!', 'error');
-            return;
-        }
-        localStorage.setItem('mPro_active', un);
-        initSession(un);
-    }
+function openTask(){
+$('tClient').value=$('tVoen').value=$('tTitle').value=$('tDetails').value='';
+$('tDue').value='';
+$('taskModal').classList.add('open');
+$('clientNames').innerHTML=clients.map(c=>`<option value="${esc(c.name)}">`).join('');
+}
 
-    function initSession(un) {
-        const u = getUsers();
-        if (!u[un]) return;
-        currentUser = un;
-        document.getElementById('currentUserDisplay').textContent = u[un].fullName + ' (@' + un + ')';
-        document.getElementById('authScreen').style.display = 'none';
-        document.getElementById('appScreen').style.display = 'block';
-        applyCfg();
-        loadTasks();
-        renderTasks();
-    }
+async function createTask(e){
+e.preventDefault();
+const due=$('tDue').value||null;
+const voen=$('tVoen').value.trim();
+if(voen&&!/^\d{10}$/.test(voen))return toast('VÖEN 10 rəqəm olmalıdır');
+const payload={
+client_name:$('tClient').value.trim(),
+voen:voen||null,
+category:$('tCategory').value,
+title:$('tTitle').value.trim(),
+due_at:due?new Date(due).toISOString():null,
+priority:$('tPriority').value,
+details:$('tDetails').value.trim()||null
+};
+const {error}=await sb.from('tasks').insert(payload);
+if(error)return toast(error.message);
+closeModal('taskModal');
+toast('İş ortaq siyahıya əlavə edildi');
+}
 
-    function logout() {
-        localStorage.removeItem('mPro_active');
-        currentUser = null;
-        tasks = [];
-        resetForm();
-        document.getElementById('appScreen').style.display = 'none';
-        document.getElementById('authScreen').style.display = 'flex';
-    }
+async function claimTask(id){
+const {data,error}=await sb.rpc('claim_task',{p_task_id:id});
+if(error)return toast(error.message);
+toast('İş sizin üzərinizə götürüldü');
+await loadAll();
+}
 
-    window.addEventListener('DOMContentLoaded', async () => {
-        getUsers();
-        applyCfg();
-        await syncRemote();
-        const s = localStorage.getItem('mPro_active');
-        if (s && getUsers()[s]) initSession(s);
-    });
+async function completeTask(id){
+const note=prompt('İcra qeydi (istəyə bağlı):')||null;
+const {error}=await sb.rpc('complete_task',{p_task_id:id,p_note:note});
+if(error)return toast(error.message);
+toast('İş tamamlandı');
+await loadAll();
+}
 
-    function sKey() {
-        return 'mPro_tasks_' + currentUser;
-    }
+async function releaseTask(id){
+if(!confirm('İşi öz üzərinizdən götürmək istəyirsiniz?'))return;
+const {error}=await sb.rpc('release_task',{p_task_id:id});
+if(error)return toast(error.message);
+toast('İş yenidən ümumi siyahıya qaytarıldı');
+await loadAll();
+}
 
-    function loadTasks() {
-        try {
-            tasks = JSON.parse(localStorage.getItem(sKey())) || [];
-        } catch (e) {
-            tasks = [];
-        }
-    }
+function taskCard(t){
+const overdue=t.status!=='completed'&&t.due_at&&new Date(t.due_at)<new Date();
+const mine=t.assigned_to===user.id;
+const status=t.status==='new'?'Yeni':t.status==='in_progress'?'İcradadır':'Tamamlanıb';
+let action='';
+if(t.status==='new'){
+action=`<button class="btn primary small" onclick="claimTask('${t.id}')">İşi öz üzərimə götür</button>`;
+}else if(t.status==='in_progress'&&mine){
+action=`<button class="btn green small" onclick="completeTask('${t.id}')">✓ İşi tamamla</button><button class="btn soft small" onclick="releaseTask('${t.id}')">İşdən imtina et</button>`;
+}else if(t.status==='in_progress'){
+action='<span class="pill amber">Başqa əməkdaş icra edir</span>';
+}else{
+action='<span class="pill green">Tamamlanıb</span>';
+}
+return `<article class="task ${t.priority} ${t.status==='completed'?'completed':''}">
+<div class="tasktop">
+<div class="tasktitle">${esc(t.title)}</div>
+<div class="pills">
+<span class="pill">${esc(t.category)}</span>
+<span class="pill ${t.status==='completed'?'green':t.status==='in_progress'?'amber':''}">${status}</span>
+${overdue?'<span class="pill red">Gecikib</span>':''}
+</div>
+</div>
+<div class="meta">
+<span>🏢 ${esc(t.client_name)}</span>
+${t.voen?`<span>VÖEN: ${esc(t.voen)}</span>`:''}
+<span>✍ Qeyd edən: <b>${esc(t.creator?.full_name||'—')}</b></span>
+${t.assignee?`<span>👤 İcra edən: <b>${esc(t.assignee.full_name)}</b></span>`:''}
+${t.due_at?`<span>◷ ${new Date(t.due_at).toLocaleString('az-AZ')}</span>`:''}
+${t.completed_at?`<span>✓ ${new Date(t.completed_at).toLocaleString('az-AZ')}</span>`:''}
+</div>
+${t.details?`<div class="desc">${esc(t.details)}</div>`:''}
+${t.completion_note?`<div class="desc"><b>İcra qeydi:</b> ${esc(t.completion_note)}</div>`:''}
+<div class="taskactions">${action}</div>
+</article>`;
+}
 
-    function saveRender() {
-        tasks.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
-        localStorage.setItem(sKey(), JSON.stringify(tasks));
-        renderTasks();
-    }
+function render(){
+const q=($('search')?.value||'').toLocaleLowerCase('az');
+const s=$('statusFilter')?.value||'';
+const cat=$('categoryFilter')?.value||'';
+const arr=tasks.filter(t=>
+(!s||t.status===s)&&
+(!cat||t.category===cat)&&
+[t.title,t.client_name,t.voen,t.details,t.creator?.full_name,t.assignee?.full_name].join(' ').toLocaleLowerCase('az').includes(q)
+);
+$('taskCount').textContent=arr.length+' iş';
+$('taskList').innerHTML=arr.length?arr.map(taskCard).join(''):'<div class="empty">Uyğun iş tapılmadı.</div>';
+}
 
-    function applyTemplate(t, c, d) {
-        document.getElementById('title').value = t;
-        document.getElementById('category').value = c;
-        document.getElementById('repeat').value = 'monthly';
-        const n = new Date();
-        let y = n.getFullYear(), m = n.getMonth();
-        if (n.getDate() > d) m += 1;
-        const td = new Date(y, m, d, 17, 0);
-        const off = td.getTimezoneOffset() * 60000;
-        document.getElementById('dueDate').value = (new Date(td - off)).toISOString().slice(0, 16);
-    }
+function renderDashboard(){
+const n=tasks.filter(t=>t.status==='new').length;
+const d=tasks.filter(t=>t.status==='in_progress').length;
+const c=tasks.filter(t=>t.status==='completed').length;
+$('nAll').textContent=tasks.length;
+$('nNew').textContent=n;
+$('nDoing').textContent=d;
+$('nDone').textContent=c;
+$('summaryText').textContent=n+' yeni · '+d+' icrada';
 
-    function saveTask(e) {
-        e.preventDefault();
-        const eid = document.getElementById('editTaskId').value;
-        const d = {
-            client: document.getElementById('client').value.trim(),
-            category: document.getElementById('category').value,
-            priority: document.getElementById('priority').value,
-            title: document.getElementById('title').value.trim(),
-            dueDate: document.getElementById('dueDate').value,
-            amount: parseFloat(document.getElementById('amount').value) || 0,
-            repeat: document.getElementById('repeat').value,
-            details: document.getElementById('details').value.trim()
-        };
-        if (eid) {
-            tasks = tasks.map(t => t.id == eid ? { ...t, ...d, notified: false } : t);
-        } else {
-            tasks.push({ id: Date.now(), ...d, completed: false, notified: false });
-        }
-        resetForm();
-        saveRender();
-    }
+const attention=tasks.filter(t=>t.status!=='completed')
+.sort((a,b)=>(a.due_at?new Date(a.due_at).getTime():Infinity)-(b.due_at?new Date(b.due_at).getTime():Infinity))
+.slice(0,7);
+$('dashboardTasks').innerHTML=attention.length?attention.map(taskCard).join(''):'<div class="empty">Hazırda aktiv iş yoxdur.</div>';
 
-    function editTask(id) {
-        const t = tasks.find(i => i.id === id);
-        if (!t) return;
-        document.getElementById('editTaskId').value = t.id;
-        document.getElementById('client').value = t.client;
-        document.getElementById('category').value = t.category;
-        document.getElementById('priority').value = t.priority || 'medium';
-        document.getElementById('title').value = t.title;
-        document.getElementById('dueDate').value = t.dueDate;
-        document.getElementById('amount').value = t.amount || '';
-        document.getElementById('repeat').value = t.repeat || 'none';
-        document.getElementById('details').value = t.details || '';
-        document.getElementById('formTitle').textContent = '✏️ Qeydə Düzəliş Et';
-        document.getElementById('submitBtn').textContent = '✅ Dəyişiklikləri Yadda Saxla';
-        document.getElementById('cancelEditBtn').style.display = 'inline-block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+const staff={};
+tasks.forEach(t=>{
+if(t.assignee){
+const name=t.assignee.full_name;
+staff[name]??={active:0,done:0};
+if(t.status==='completed')staff[name].done++;
+else staff[name].active++;
+}
+});
+$('staffStats').innerHTML=Object.keys(staff).length?
+Object.entries(staff).map(([n,v])=>`<tr><td><b>${esc(n)}</b></td><td>${v.active}</td><td>${v.done}</td></tr>`).join(''):
+'<tr><td colspan="3" class="muted">Hələ icraçı üzrə statistika yoxdur.</td></tr>';
+}
 
-    function resetForm() {
-        document.getElementById('taskForm').reset();
-        document.getElementById('editTaskId').value = '';
-        document.getElementById('formTitle').textContent = '➕ Yeni Tapşırıq / Not';
-        document.getElementById('submitBtn').textContent = '💾 Qeydi Yadda Saxla';
-        document.getElementById('cancelEditBtn').style.display = 'none';
-    }
+function renderClients(){
+const q=($('clientSearch')?.value||'').toLocaleLowerCase('az');
+const arr=clients.filter(c=>[c.name,c.voen,c.phone].join(' ').toLocaleLowerCase('az').includes(q));
+$('clientRows').innerHTML=arr.length?
+arr.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.voen||'—')}</td><td>${esc(c.phone||'—')}</td><td>${new Date(c.created_at).toLocaleDateString('az-AZ')}</td></tr>`).join(''):
+'<tr><td colspan="4" class="empty">Müştəri yoxdur.</td></tr>';
+}
 
-    function toggleComplete(id) {
-        const tg = tasks.find(t => t.id === id);
-        if (!tg) return;
-        const c = getCfg();
-        const bc = !tg.completed;
-        tasks = tasks.map(t => t.id === id ? { ...t, completed: bc } : t);
-        if (bc && c.showRepeat && tg.repeat && tg.repeat !== 'none') {
-            const nd = new Date(tg.dueDate);
-            if (tg.repeat === 'monthly') nd.setMonth(nd.getMonth() + 1);
-            if (tg.repeat === 'quarterly') nd.setMonth(nd.getMonth() + 3);
-            const off = nd.getTimezoneOffset() * 60000;
-            const iso = (new Date(nd - off)).toISOString().slice(0, 16);
-            tasks.push({ ...tg, id: Date.now() + 1, dueDate: iso, completed: false, notified: false });
-            alert('✅ İş tamamlandı! Növbəti tarix üçün yeni qeyd avtomatik yaradıldı.');
-        }
-        saveRender();
-    }
+async function openClient(){
+$('clientModal').classList.add('open');
+}
 
-    function deleteTask(id) {
-        if (confirm('Bu qeydi silmək istədiyinizə əminsiniz?')) {
-            tasks = tasks.filter(t => t.id !== id);
-            saveRender();
-        }
-    }
+async function createClient(e){
+e.preventDefault();
+const voen=$('cVoen').value.trim();
+if(voen&&!/^\d{10}$/.test(voen))return toast('VÖEN 10 rəqəm olmalıdır');
+const {error}=await sb.from('clients').insert({
+name:$('cName').value.trim(),
+voen:voen||null,
+phone:$('cPhone').value.trim()||null,
+note:$('cNote').value.trim()||null
+});
+if(error)return toast(error.message);
+e.target.reset();
+closeModal('clientModal');
+toast('Müştəri əlavə edildi');
+}
 
-    function setFilter(f, btn) {
-        currentFilter = f;
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderTasks();
-    }
+function renderActivity(){
+$('activityList').innerHTML=activities.length?
+activities.map(a=>`<div class="activity"><b>${esc(a.actor?.full_name||'Sistem')}</b> · ${esc(a.action_label)} <span class="muted">· ${new Date(a.created_at).toLocaleString('az-AZ')}</span>${a.details?`<div class="muted">${esc(a.details)}</div>`:''}</div>`).join(''):
+'<div class="empty">Əməliyyat yoxdur.</div>';
+}
 
-    function esc(s) {
-        if (!s) return '';
-        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
+function renderAll(){
+renderDashboard();
+render();
+renderClients();
+renderActivity();
+}
 
-    function renderTasks() {
-        const now = new Date(), c = getCfg();
-        let p = 0, ov = 0, cm = 0, tot = 0;
-        const cs = new Set();
-        tasks.forEach(t => {
-            if (t.client) cs.add(t.client);
-            if (t.completed) cm++;
-            else {
-                p++;
-                tot += (parseFloat(t.amount) || 0);
-                if (new Date(t.dueDate) < now) ov++;
-            }
-        });
-        document.getElementById('statTotal').textContent = tasks.length;
-        document.getElementById('statPending').textContent = p;
-        document.getElementById('statOverdue').textContent = ov;
-        document.getElementById('statCompleted').textContent = cm;
-        document.getElementById('statAmount').textContent = tot.toFixed(2) + ' ₼';
+function toggleTheme(){
+document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+localStorage.setItem('mpro_theme',document.documentElement.dataset.theme);
+}
 
-        const dl = document.getElementById('clientHistory');
-        dl.innerHTML = '';
-        cs.forEach(x => {
-            const o = document.createElement('option');
-            o.value = x;
-            dl.appendChild(o);
-        });
+document.addEventListener('DOMContentLoaded',()=>{
+const c=config();
+$('projectUrl').value=c.url||'';
+$('anonKey').value=c.key||'';
+const theme=localStorage.getItem('mpro_theme');
+if(theme)document.documentElement.dataset.theme=theme;
+connect();
+});
 
-        const list = document.getElementById('taskList');
-        const q = document.getElementById('searchInput').value.toLowerCase();
-        const cf = document.getElementById('categoryFilter').value;
-        list.innerHTML = '';
-        const tdStr = now.toDateString();
-
-        const flt = tasks.filter(t => {
-            const td = new Date(t.dueDate);
-            const isOv = !t.completed && td < now;
-            const isTd = td.toDateString() === tdStr;
-            let ms = true;
-            if (currentFilter === 'pending') ms = !t.completed;
-            else if (currentFilter === 'completed') ms = t.completed;
-            else if (currentFilter === 'overdue') ms = isOv;
-            else if (currentFilter === 'today') ms = isTd && !t.completed;
-            return ms && ((cf === 'ALL') || (t.category === cf)) &&
-                   ((t.client || '').toLowerCase().includes(q) ||
-                    (t.title || '').toLowerCase().includes(q) ||
-                    (t.details || '').toLowerCase().includes(q));
-        });
-
-        if (!flt.length) {
-            list.innerHTML = '<div style="text-align:center;padding:30px;color:#64748b;">📭 Bu bölmədə uyğun qeyd tapılmadı.</div>';
-            return;
-        }
-
-        const pL = { high: 'Yüksək', medium: 'Orta', low: 'Aşağı' };
-        const rL = { monthly: '🔄 Aylıq', quarterly: '🔄 Rüblük' };
-
-        flt.forEach(tk => {
-            const td = new Date(tk.dueDate);
-            const isOv = !tk.completed && td < now;
-            const fd = td.toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-            const pr = tk.priority || 'medium';
-            const div = document.createElement('div');
-            div.className = 'task-item prio-' + pr + (tk.completed ? ' completed' : '') + (isOv ? ' overdue' : '');
-            div.innerHTML =
-                '<div class="task-header">' +
-                '<h4 class="task-title">' + esc(tk.title) + '</h4>' +
-                '<div class="badges">' +
-                '<span class="badge">' + esc(tk.category) + '</span>' +
-                '<span class="badge badge-prio-' + pr + '">' + pL[pr] + '</span>' +
-                (c.showRepeat && tk.repeat && tk.repeat !== 'none' ? '<span class="badge badge-repeat">' + rL[tk.repeat] + '</span>' : '') +
-                '</div></div>' +
-                '<div class="task-meta">' +
-                '<span>🏢 <strong>Müştəri:</strong> ' + esc(tk.client) + '</span>' +
-                '<span>⏰ <strong>Tarix:</strong> ' + fd + (isOv ? ' <b style="color:#dc2626;">(Vaxtı keçib!)</b>' : '') + '</span>' +
-                (c.showAmount && tk.amount > 0 ? '<span class="amount-tag">💰 ' + Number(tk.amount).toFixed(2) + ' AZN</span>' : '') +
-                '</div>' +
-                (tk.details ? '<div class="task-desc">' + esc(tk.details) + '</div>' : '') +
-                '<div class="task-actions">' +
-                '<button type="button" class="btn-sm ' + (tk.completed ? 'btn-warning' : 'btn-success') + '" onclick="toggleComplete(' + tk.id + ')">' +
-                (tk.completed ? '↩ Geri qaytar' : '✅ Bitdi') + '</button>' +
-                '<button type="button" class="btn-sm btn-primary" onclick="editTask(' + tk.id + ')">✏️ Düzəliş et</button>' +
-                '<button type="button" class="btn-sm btn-danger" onclick="deleteTask(' + tk.id + ')">🗑 Sil</button>' +
-                '</div>';
-            list.appendChild(div);
-        });
-    }
-
-    function playBeep() {
-        if (!getCfg().enableSound) return;
-        try {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(880, ctx.currentTime);
-            g.gain.setValueAtTime(0.25, ctx.currentTime);
-            o.connect(g);
-            g.connect(ctx.destination);
-            o.start();
-            o.stop(ctx.currentTime + 0.6);
-        } catch (e) {}
-    }
-
-    function requestNotificationPermission() {
-        if ("Notification" in window) {
-            Notification.requestPermission().then(p => {
-                if (p === "granted") {
-                    playBeep();
-                    alert("Bildirişlər aktiv edildi!");
-                }
-            });
-        }
-    }
-
-    setInterval(() => {
-        if (!currentUser) return;
-        const now = new Date();
-        let upd = false;
-        tasks.forEach(tk => {
-            if (!tk.completed && !tk.notified && now >= new Date(tk.dueDate)) {
-                playBeep();
-                alert('⏰ VAXT ÇATDI: ' + tk.title + ' (' + tk.client + ')');
-                tk.notified = true;
-                upd = true;
-            }
-        });
-        if (upd) saveRender();
-    }, 15000);
-
-    function exportToCSV() {
-        if (!tasks.length) {
-            alert('İxrac etmək üçün qeyd yoxdur.');
-            return;
-        }
-        const h = ['Müştəri', 'Kateqoriya', 'Başlıq', 'Tarix', 'Məbləğ', 'Status', 'Detal'];
-        const r = tasks.map(t => [
-            '"' + t.client + '"',
-            '"' + t.category + '"',
-            '"' + t.title + '"',
-            '"' + t.dueDate + '"',
-            '"' + (t.amount || 0) + '"',
-            '"' + (t.completed ? 'Bitib' : 'Gözləyir') + '"',
-            '"' + (t.details || '').replace(/\n/g, ' ') + '"'
-        ]);
-        const csv = '\uFEFF' + [h.join(';'), ...r.map(x => x.join(';'))].join('\n');
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-        a.download = 'muhasib_' + currentUser + '.csv';
-        a.click();
-    }
-
-    function openBackupModal() {
-        document.getElementById('backupModal').style.display = 'flex';
-    }
-
-    function downloadBackup() {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(tasks)], { type: 'application/json' }));
-        a.download = 'backup_' + currentUser + '.json';
-        a.click();
-    }
-
-    function restoreBackup(e) {
-        const f = e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = function(ev) {
-            try {
-                const d = JSON.parse(ev.target.result);
-                if (Array.isArray(d)) {
-                    tasks = d;
-                    saveRender();
-                    closeModal('backupModal');
-                    alert('✅ Məlumatlar bərpa edildi!');
-                }
-            } catch (err) {
-                alert('❌ Xətalı fayl!');
-            }
-        };
-        r.readAsText(f);
-    }
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{
+if(e.target===m)m.classList.remove('open');
+}));
 </script>
 </body>
 </html>
