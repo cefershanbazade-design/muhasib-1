@@ -3,702 +3,588 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title> Mühasib İş və Hesabat Planlayıcısı (Pro v2.0)</title>
+ <title>Qeydlər - Şəxsi və İş</title>
  <style>
  :root {
- --bg: #f1f5f9;
+ --bg: #f4f6f9;
  --card: #ffffff;
  --text: #1e293b;
  --muted: #64748b;
- --border: #e2e8f0;
  --primary: #2563eb;
  --primary-hover: #1d4ed8;
- --work: #2563eb;
- --personal: #16a34a;
+ --border: #e2e8f0;
+ --personal-bg: #dbeafe;
+ --personal-text: #1e40af;
+ --work-bg: #fef3c7;
+ --work-text: #92400e;
  --danger: #dc2626;
- --warning: #d97706;
  }
- * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
- body { background: var(--bg); color: var(--text); padding: 16px; }
- .container { max-width: 1380px; margin: 0 auto; }
- /* Header */
+ body.dark {
+ --bg: #0f172a;
+ --card: #1e293b;
+ --text: #f1f5f9;
+ --muted: #94a3b8;
+ --primary: #3b82f6;
+ --primary-hover: #2563eb;
+ --border: #334155;
+ --personal-bg: #1e3a8a;
+ --personal-text: #93c5fd;
+ --work-bg: #78350f;
+ --work-text: #fcd34d;
+ }
+ * {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+ }
+ body {
+ background-color: var(--bg);
+ color: var(--text);
+ min-height: 100vh;
+ padding: 20px;
+ transition: background-color 0.2s, color 0.2s;
+ }
+ /* Parolla Giriş Ekranı */
+ #login-screen {
+ max-width: 380px;
+ margin: 80px auto;
+ background: var(--card);
+ padding: 32px 24px;
+ border-radius: 16px;
+•
+•
+•
+•
+ box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+ border: 1px solid var(--border);
+ text-align: center;
+ }
+ #login-screen h2 {
+ margin-bottom: 8px;
+ font-size: 22px;
+ }
+ #login-screen p {
+ color: var(--muted);
+ font-size: 14px;
+ margin-bottom: 20px;
+ }
+ .input-group {
+ margin-bottom: 14px;
+ text-align: left;
+ }
+ input[type="text"],
+ input[type="password"],
+ select,
+ textarea {
+ width: 100%;
+ padding: 11px 14px;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ background: var(--bg);
+ color: var(--text);
+ font-size: 14px;
+ outline: none;
+ }
+ input:focus, select:focus, textarea:focus {
+ border-color: var(--primary);
+ }
+ button {
+ cursor: pointer;
+ border: none;
+ border-radius: 10px;
+ padding: 10px 16px;
+ font-size: 14px;
+ font-weight: 600;
+ transition: 0.2s;
+ }
+ .btn-primary {
+ background: var(--primary);
+ color: #fff;
+ width: 100%;
+ }
+ .btn-primary:hover {
+ background: var(--primary-hover);
+ }
+ .error-msg {
+ color: var(--danger);
+ font-size: 13px;
+ margin-top: 10px;
+ display: none;
+ }
+ /* Əsas Tətbiq Konteyneri */
+ #app-screen {
+ display: none;
+ max-width: 960px;
+ margin: 0 auto;
+ }
  header {
- background: var(--card); border: 1px solid var(--border); border-radius: 12px;
- padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between;
- align-items: center; gap: 12px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+ background: var(--card);
+ padding: 16px 20px;
+ border-radius: 14px;
+ border: 1px solid var(--border);
+ margin-bottom: 20px;
  }
- .brand h1 { font-size: 19px; color: #0f172a; }
- .brand span { font-size: 12px; color: var(--muted); }
- .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
- button, .btn {
- border: none; border-radius: 8px; padding: 8px 13px; font-size: 13px; font-weight: 600;
- cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 5px;
+ .header-actions {
+ display: flex;
+ gap: 8px;
+ flex-wrap: wrap;
  }
- .btn-primary { background: var(--primary); color: #fff; }
- .btn-primary:hover { background: var(--primary-hover); }
- .btn-success { background: #16a34a; color: #fff; }
- .btn-warning { background: #f59e0b; color: #fff; }
- .btn-danger { background: #ef4444; color: #fff; }
- .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
- .btn-outline:hover { background: #f8fafc; }
- /* Mode Switcher */
- .mode-tabs {
- display: flex; background: #e2e8f0; padding: 4px; border-radius: 10px; gap: 4px;
+ .btn-secondary {
+ background: var(--bg);
+ color: var(--text);
+ border: 1px solid var(--border);
  }
- .mode-tab {
- padding: 6px 14px; border-radius: 7px; font-size: 13px; font-weight: 600;
- background: transparent; color: var(--muted);
+ .btn-secondary:hover {
+ border-color: var(--primary);
  }
- .mode-tab.active { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
- /* Stats */
- .stats-grid {
- display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
- gap: 12px; margin-bottom: 16px;
+ /* Yeni Qeyd Forması */
+ .note-form {
+ background: var(--card);
+ padding: 20px;
+ border-radius: 14px;
+ border: 1px solid var(--border);
+ margin-bottom: 20px;
  }
- .stat-card {
- background: var(--card); border: 1px solid var(--border); border-radius: 12px;
- padding: 14px 18px;
+ .form-row {
+ display: flex;
+ gap: 12px;
+ margin-bottom: 12px;
+ flex-wrap: wrap;
  }
- .stat-card .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
- .stat-card .val { font-size: 22px; font-weight: 700; color: #0f172a; }
- /* Main Grid */
- .main-grid { display: grid; grid-template-columns: 410px 1fr; gap: 16px; align-items: start; }
- @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
- .panel {
- background: var(--card); border: 1px solid var(--border); border-radius: 12px;
- padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+ .form-row > input {
+ flex: 2;
+ min-width: 200px;
  }
- .panel h2 { font-size: 16px; margin-bottom: 12px; color: #0f172a; }
- /* Templates */
- .templates-box {
- background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px;
- padding: 10px; margin-bottom: 14px;
+ .form-row > select {
+ flex: 1;
+ min-width: 140px;
  }
- .templates-box .t-title { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
- .tpl-list { display: flex; flex-wrap: wrap; gap: 6px; }
- .tpl-chip {
- background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 9px;
- font-size: 11px; font-weight: 600; color: #334155; cursor: pointer;
+ textarea {
+ resize: vertical;
+ min-height: 95px;
+ margin-bottom: 12px;
  }
- .tpl-chip:hover { border-color: var(--primary); color: var(--primary); }
- /* Form */
- .form-group { margin-bottom: 11px; }
- .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
- input, select, textarea {
- width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
- font-size: 13px; background: #fff;
+ .file-upload-box {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 10px;
+ padding: 10px 14px;
+ border: 1px dashed var(--border);
+ border-radius: 10px;
+ margin-bottom: 14px;
+ background: var(--bg);
  }
- .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
- /* Scope Radio Buttons */
- .scope-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
- .scope-btn {
- padding: 9px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff;
- font-weight: 700; font-size: 13px; justify-content: center;
+ .file-upload-box label {
+ font-size: 13px;
+ color: var(--muted);
+ cursor: pointer;
  }
- .scope-btn.selected-work { border-color: var(--work); background: #eff6ff; color: var(--work); }
- .scope-btn.selected-personal { border-color: var(--personal); background: #f0fdf4; color: var(--personal); }
- /* Tax Calculator Bar */
- .calc-bar {
- display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap;
+ /* Filtr və Axtarış Paneli */
+ .toolbar {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 12px;
+ margin-bottom: 18px;
  }
- .calc-mini {
- font-size: 11px; padding: 3px 7px; border-radius: 5px; background: #e2e8f0; color: #1e293b;
+ .tabs {
+ display: flex;
+ gap: 8px;
  }
- /* Checklist Builder */
- .checklist-input-row { display: flex; gap: 6px; }
- .checklist-preview { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
- .chk-item-draft {
- display: flex; justify-content: space-between; align-items: center;
- background: #f8fafc; padding: 4px 8px; border-radius: 6px; font-size: 12px;
+ .tab-btn {
+ background: var(--card);
+ color: var(--text);
+ border: 1px solid var(--border);
+ padding: 8px 14px;
  }
- /* Task Cards */
- .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
- .filter-bar input { flex: 1; min-width: 180px; }
- .filter-bar select { width: auto; }
- .task-list { display: flex; flex-direction: column; gap: 10px; }
- .task-card {
- border: 1px solid var(--border); border-left: 5px solid var(--work);
- border-radius: 10px; padding: 14px; background: #fff; transition: 0.15s;
+ .tab-btn.active {
+ background: var(--primary);
+ color: #fff;
+ border-color: var(--primary);
  }
- .task-card.personal-card { border-left-color: var(--personal); }
- .task-card.done { opacity: 0.65; background: #f8fafc; }
- .task-card.pinned { box-shadow: 0 0 0 2px #f59e0b; }
- .task-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
- .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+ .search-box {
+ max-width: 280px;
+ width: 100%;
+ }
+ /* Qeydlər Siyahısı */
+ .notes-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+ gap: 16px;
+ }
+ .note-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 16px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+ }
+ .note-card.pinned {
+ border: 2px solid var(--primary);
+ }
+ .note-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 8px;
+ margin-bottom: 10px;
+ }
  .badge {
- font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
- background: #e2e8f0; color: #334155;
+ font-size: 11px;
+ font-weight: 700;
+ padding: 4px 10px;
+ border-radius: 999px;
+ text-transform: uppercase;
  }
- .badge-work { background: #dbeafe; color: #1e40af; }
- .badge-personal { background: #dcfce7; color: #166534; }
- .badge-high { background: #fee2e2; color: #991b1b; }
- .badge-due { background: #fef3c7; color: #92400e; }
- .task-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
- .task-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
- .task-note { font-size: 13px; color: #334155; margin-bottom: 8px; white-space: pre-wrap; }
- /* Attachment Preview */
- .attachment-box {
- display: inline-flex; align-items: center; gap: 8px; background: #f8fafc;
- border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; margin-bottom: 8px;
+ .badge.personal {
+ background: var(--personal-bg);
+ color: var(--personal-text);
  }
- .attachment-box img { max-height: 54px; border-radius: 5px; cursor: pointer; }
- /* Sub-checklist in card */
- .card-checklist { margin: 8px 0; padding-left: 4px; display: flex; flex-direction: column; gap: 4px; }
- .card-checklist label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; cursor: pointer; }
- .card-checklist input[type="checkbox"] { width: auto; }
- .task-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
- /* Modal */
- .modal-backdrop {
- position: fixed; inset: 0; background: rgba(15,23,42,0.55);
- display: none; justify-content: center; align-items: center; padding: 16px; z-index: 100;
+ .badge.work {
+ background: var(--work-bg);
+ color: var(--work-text);
  }
- .modal-backdrop.open { display: flex; }
- .modal {
- background: #fff; border-radius: 14px; max-width: 540px; width: 100%;
- max-height: 90vh; overflow-y: auto; padding: 20px;
+ .note-title {
+ font-size: 16px;
+ font-weight: 700;
+ margin-bottom: 6px;
  }
- .config-row {
- display: flex; justify-content: space-between; align-items: center;
- padding: 10px 0; border-bottom: 1px solid var(--border);
+ .note-body {
+ font-size: 14px;
+ color: var(--muted);
+ white-space: pre-wrap;
+ line-height: 1.5;
+ margin-bottom: 12px;
  }
- .config-row input[type="checkbox"] { width: 18px; height: 18px; }
- .hidden { display: none !important; }
+ .note-attachment {
+ margin-bottom: 12px;
+ }
+ .note-attachment img {
+ width: 100%;
+ max-height: 180px;
+ object-fit: cover;
+ border-radius: 8px;
+ border: 1px solid var(--border);
+ }
+ .file-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ background: var(--bg);
+ border: 1px solid var(--border);
+ padding: 6px 10px;
+ border-radius: 8px;
+ font-size: 12px;
+ color: var(--primary);
+ text-decoration: none;
+ }
+ .note-footer {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-top: 1px solid var(--border);
+ padding-top: 10px;
+ font-size: 12px;
+ color: var(--muted);
+ }
+ .card-actions {
+ display: flex;
+ gap: 6px;
+ }
+ .icon-btn {
+ padding: 5px 8px;
+ font-size: 12px;
+ background: var(--bg);
+ color: var(--text);
+ border: 1px solid var(--border);
+ }
+ .icon-btn.delete {
+ color: var(--danger);
+ }
  </style>
 </head>
 <body>
-<div class="container">
- <header>
- <div class="brand">
- <h1 id="uiAppTitle"> Mühasib İş və Hesabat Planlayıcısı</h1>
- <span>İş, Vergi Təqvimi və Şəxsi Planlama Sistemi (v2.0)</span>
+ <!-- PAROLLA GİRİŞ EKRANI -->
+ <div id="login-screen">
+ <h2> Qeydlərə Giriş</h2>
+ <p id="login-subtitle">Davam etmək üçün parolunuzu daxil edin</p>
+ <div class="input-group">
+ <input type="password" id="password-input" placeholder="Parolu daxil edin..." />
  </div>
- <div class="mode-tabs">
- <button class="mode-tab active" data-scope="all" onclick="setScopeFilter('all', this)">Hamısı</button>
- <button class="mode-tab" data-scope="work" onclick="setScopeFilter('work', this)"> İş</button>
- <button class="mode-tab" data-scope="personal" onclick="setScopeFilter('personal', this)"> Şəxsi</button>
+ <button class="btn-primary" onclick="handleLogin()">Daxil ol</button>
+ <p class="error-msg" id="login-error">Parol yanlışdır! Yenidən cəhd edin.</p>
+ </div>
+ <!-- ƏSAS TƏTBİQ EKRANI -->
+ <div id="app-screen">
+ <header>
+ <div>
+ <h2> Mənim Qeydlərim</h2>
+ <small style="color: var(--muted);">Şəxsi və İş qeydləriniz təhlükəsiz saxlanılır</small>
  </div>
  <div class="header-actions">
- <button class="btn-outline" onclick="openAdmin()"> Admin / Ayarlar</button>
- <button class="btn-success" id="btnExport" onclick="exportCSV()"> Excel (CSV)</button>
- <button class="btn-outline" onclick="backupJSON()"> Nüsxə</button>
+ <button class="btn-secondary" onclick="toggleTheme()"> Tema</button>
+ <button class="btn-secondary" onclick="exportNotes()"> Yedəklə (JSON)</button>
+ <button class="btn-secondary" onclick="changePassword()"> Parolu Dəyiş</button>
+ <button class="btn-secondary" onclick="logout()"> Çıxış</button>
  </div>
  </header>
- <!-- Statistics -->
- <div class="stats-grid" id="statsPanel">
- <div class="stat-card"><div class="label">Ümumi Tapşırıqlar</div><div class="val" id="stTotal">0</div></div>
- <div class="stat-card"><div class="label">Gözləyən İşlər</div><div class="val" id="stPending">0</div></div>
- <div class="stat-card"><div class="label"> İş Ödəniş Cəmi</div><div class="val" id="stWorkSum">0.00 ₼</div></div>
- <div class="stat-card"><div class="label"> Şəxsi Büdcə / Xərc</div><div class="val" id="stPersonalSum">0.00 ₼</div></
-div>
- </div>
- <div class="main-grid">
- <!-- Left Form -->
- <div class="panel">
- <h2>+ Yeni Tapşırıq / Qeyd</h2>
- <div class="scope-selector" id="scopeSelectorBox">
- <button type="button" class="scope-btn selected-work" id="btnScopeWork" onclick="selectFormScope('work')"> İş /
-Mühasibat</button>
- <button type="button" class="scope-btn" id="btnScopePersonal" onclick="selectFormScope('personal')"> Şəxsi Qeyd</
-button>
- </div>
- <!-- Templates -->
- <div class="templates-box" id="templatesPanel">
- <div class="t-title"> Sürətli Şablonlar (Klikləyin):</div>
- <div class="tpl-list" id="tplList"></div>
- </div>
- <form id="taskForm" onsubmit="saveTask(event)">
- <input type="hidden" id="editId" />
- <div class="form-group" id="clientFieldGroup">
- <label>Müştəri / Şirkət Adı və ya VÖEN *</label>
- <input type="text" id="clientName" placeholder="Məs: ABC MMC (1234567891)" />
- </div>
- <div class="row-2">
- <div class="form-group">
- <label>Kateqoriya</label>
- <select id="category"></select>
- </div>
- <div class="form-group">
- <label>Vaciblik Dərəcəsi</label>
- <select id="priority">
- <option value="Orta">Orta</option>
- <option value="Yüksək">Yüksək </option>
- <option value="Aşağı">Aşağı</option>
+ <!-- Qeyd Əlavə Etmə Bölməsi -->
+ <div class="note-form">
+ <div class="form-row">
+ <input type="text" id="note-title" placeholder="Qeydin başlığı..." />
+ <select id="note-category">
+ <option value="personal"> Şəxsi</option>
+ <option value="work"> İş</option>
  </select>
  </div>
+ <textarea id="note-content" placeholder="Qeydinizi bura yazın..."></textarea>
+ <div class="file-upload-box">
+ <label for="note-file"> Şəkil və ya fayl əlavə et (maks. 2MB):</label>
+ <input type="file" id="note-file" accept="image/*,.pdf,.doc,.docx,.txt,.xlsx" />
  </div>
- <div class="form-group">
- <label>Başlıq *</label>
- <input type="text" id="title" required placeholder="Məs: ƏDV bəyannaməsi və ya Kommunal ödəniş" />
+ <button class="btn-primary" onclick="addNote()">+ Qeydi Yadda Saxla</button>
  </div>
- <div class="row-2">
- <div class="form-group">
- <label>Son Tarix və Saat *</label>
- <input type="datetime-local" id="dueDate" required />
+ <!-- Kateqoriya Filtrləri və Axtarış -->
+ <div class="toolbar">
+ <div class="tabs">
+ <button class="tab-btn active" onclick="setFilter('all', this)">Hamısı</button>
+ <button class="tab-btn" onclick="setFilter('personal', this)"> Şəxsi</button>
+ <button class="tab-btn" onclick="setFilter('work', this)"> İş</button>
  </div>
- <div class="form-group" id="amountFieldGroup">
- <label>Məbləğ (AZN)</label>
- <input type="number" step="0.01" id="amount" placeholder="0.00" />
- <div class="calc-bar" id="vatCalcBar">
- <button type="button" class="calc-mini" onclick="calcVAT(1.18)">+18% ƏDV</button>
- <button type="button" class="calc-mini" onclick="extractVAT()">ƏDV ayır (18%)</button>
+ <input type="text" class="search-box" id="search-input" placeholder=" Qeydlərdə axtar..."
+oninput="renderNotes()" />
  </div>
+ <!-- Qeydlər Şəbəkəsi -->
+ <div class="notes-grid" id="notes-container"></div>
  </div>
- </div>
- <div class="form-group" id="repeatFieldGroup">
- <label>Təkrarlanma</label>
- <select id="repeat">
- <option value="none">Təkrarlanmasın (Birdəfəlik)</option>
- <option value="monthly">Hər ay avtomatik yarat</option>
- <option value="quarterly">Hər rüb avtomatik yarat</option>
- </select>
- </div>
- <div class="form-group">
- <label>Ətraflı Qeyd</label>
- <textarea id="note" rows="2" placeholder="Əlavə məlumat, hesab nömrəsi və ya izah..."></textarea>
- </div>
- <!-- Checklist Builder -->
- <div class="form-group" id="checklistGroup">
- <label> Alt-bəndlər / Kontrol Siyahısı (İstəyə bağlı)</label>
- <div class="checklist-input-row">
- <input type="text" id="chkInput" placeholder="Maddə əlavə et..." />
- <button type="button" class="btn-outline" onclick="addDraftCheckItem()">+</button>
- </div>
- <div class="checklist-preview" id="draftChecklist"></div>
- </div>
- <!-- File / Image Attachment -->
- <div class="form-group" id="attachmentGroup">
- <label> Şəkil və ya Fayl Əlavə Et (Qaimə, Çek, PDF)</label>
- <input type="file" id="fileInput" accept="image/*,.pdf,.xlsx,.xls,.doc,.docx"
-onchange="handleFileSelect(event)" />
- <div id="filePreviewName" style="font-size:11px; color:#2563eb; margin-top:4px;"></div>
- </div>
- <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:10px;">
- Yadda Saxla
- </button>
- </form>
- </div>
- <!-- Right Task List -->
- <div class="panel">
- <div class="filter-bar">
- <input type="text" id="searchInput" placeholder=" Şirkət, VÖEN, başlıq və ya qeyd axtar..."
-oninput="renderTasks()" />
- <select id="filterCategory" onchange="renderTasks()">
- <option value="all">Bütün Kateqoriyalar</option>
- </select>
- <select id="filterStatus" onchange="renderTasks()">
- <option value="all">Hamısı</option>
- <option value="pending">Gözləyənlər</option>
- <option value="done">Bitmişlər</option>
- </select>
- </div>
- <div class="task-list" id="taskList"></div>
- </div>
- </div>
-</div>
-<!-- Admin Config Modal -->
-<div class="modal-backdrop" id="adminModal">
- <div class="modal">
- <h2 style="margin-bottom:12px;"> Sistem və Görünüş Ayarları</h2>
- <div class="form-group">
- <label>Tətbiqin Başlığı</label>
- <input type="text" id="cfgTitle" />
- </div>
- <div class="config-row"><span> Statistika Paneli</span><input type="checkbox" id="cfgStats" /></div>
- <div class="config-row"><span> Sürətli Şablonlar</span><input type="checkbox" id="cfgTemplates" /></div>
- <div class="config-row"><span> Məbləğ və ƏDV Kalkulyatoru</span><input type="checkbox" id="cfgAmount" /></div>
- <div class="config-row"><span> Avtomatik Təkrarlanma</span><input type="checkbox" id="cfgRepeat" /></div>
- <div class="config-row"><span> Şəkil və Fayl Yükləmə</span><input type="checkbox" id="cfgAttachments" /></div>
- <div class="config-row"><span> İş / Şəxsi Ayrımı</span><input type="checkbox" id="cfgSplit" /></div>
- <div class="config-row"><span> Kontrol Siyahısı (Checklist)</span><input type="checkbox" id="cfgChecklist" /></div>
- <div class="config-row"><span> Səs Siqnalı</span><input type="checkbox" id="cfgSound" /></div>
- <div class="config-row"><span> Excel (CSV) Düyməsi</span><input type="checkbox" id="cfgExport" /></div>
- <div class="form-group" style="margin-top:12px;">
- <label>Uzaqdan Güncəlləmə Linki (JSON URL)</label>
- <input type="url" id="cfgRemoteUrl" placeholder="https://.../config.json" />
- </div>
- <div style="display:flex; gap:8px; margin-top:14px;">
- <button class="btn-success" style="flex:1; justify-content:center;" onclick="saveConfig()"> Yadda Saxla</button>
- <button class="btn-outline" onclick="copyConfigJSON()"> JSON Kopyala</button>
- <button class="btn-danger" onclick="closeAdmin()">Bağla</button>
- </div>
- </div>
-</div>
-<script>
- const DEFAULT_CONFIG = {
- appTitle: " Mühasib İş və Hesabat Planlayıcısı",
- showStats: true,
- showTemplates: true,
- showAmount: true,
- showRepeat: true,
- enableSound: true,
- showExport: true,
- allowRegister: true,
- enableAttachments: true,
- enablePersonalWorkSplit: true,
- enableChecklist: true,
- remoteConfigUrl: ""
+ <script>
+ const PASS_KEY = "notes_app_password";
+ const NOTES_KEY = "notes_app_data_v2";
+ const THEME_KEY = "notes_app_theme";
+ let notes = JSON.parse(localStorage.getItem(NOTES_KEY)) || [];
+ let currentFilter = "all";
+ // İlkin yoxlama: Parol təyin olunubmu?
+ window.onload = function () {
+ if (localStorage.getItem(THEME_KEY) === "dark") {
+ document.body.classList.add("dark");
+ }
+ const savedPass = localStorage.getItem(PASS_KEY);
+ if (!savedPass) {
+ document.getElementById("login-subtitle").innerText = "İlk giriş: Özünüz üçün yeni parol təyin edin";
+ }
+ document.getElementById("password-input").addEventListener("keypress", function (e) {
+ if (e.key === "Enter") handleLogin();
+ });
  };
- let config = JSON.parse(localStorage.getItem("acc_config_v2")) || { ...DEFAULT_CONFIG };
- let tasks = JSON.parse(localStorage.getItem("acc_tasks_v2")) || [];
- let currentScopeFilter = "all";
- let formScope = "work";
- let draftChecklistItems = [];
- let currentAttachment = null;
- const WORK_TEMPLATES = [
- { label: "ƏDV (Ayın 20-si)", cat: "Vergi Bəyannaməsi", title: "Aylıq ƏDV Bəyannaməsi", day: 20, rep: "monthly" },
- { label: "Vahid Bəy. (20-si)", cat: "DSMF / Vahid Bəyannamə", title: "Muzdlu iş və DSMF Vahid Bəyannamə", day: 20, rep:
-"monthly" },
- { label: "Sadələşdirilmiş (20-si)", cat: "Vergi Bəyannaməsi", title: "Sadələşdirilmiş Vergi Bəyannaməsi", day: 20, rep:
-"quarterly" },
- { label: "Statistika (15-i)", cat: "Statistika Hesabatı", title: "Dövlət Statistika Hesabatı", day: 15, rep:
-"monthly" },
- { label: "Əmək Haqqı", cat: "Əmək Haqqı / Kadr", title: "Aylıq Əməkhaqqı Hesablanması və Ödənişi", day: 30, rep:
-"monthly" },
- { label: "e-Qaimə Yoxlanışı", cat: "e-Qaimə / Bank", title: "Ay sonu e-Qaimə və Bank üzləşməsi", day: 28, rep:
-"monthly" }
- ];
- const PERSONAL_TEMPLATES = [
- { label: "Kommunal Ödənişlər", cat: "Şəxsi Xərclər", title: "İşıq, Qaz, Su və İnternet ödənişləri", day: 10, rep:
-"monthly" },
- { label: "Kredit / Taksit", cat: "Kredit / Borc", title: "Aylıq bank kredit ödənişi", day: 15, rep: "monthly" },
- { label: "Bazarlıq Siyahısı", cat: "Gündəlik İşlər", title: "Həftəlik ev bazarlığı", day: 5, rep: "none" },
- { label: "Avtomobil Xərci", cat: "Şəxsi Xərclər", title: "Sığorta / Texniki baxış / Yağ dəyişmə", day: 20, rep:
-"none" }
- ];
- const CATEGORIES = {
- work: ["Vergi Bəyannaməsi", "DSMF / Vahid Bəyannamə", "Statistika Hesabatı", "Əmək Haqqı / Kadr", "e-Qaimə / Bank",
-"Audit / Digər"],
- personal: ["Şəxsi Xərclər", "Kredit / Borc", "Gündəlik İşlər", "Sağlamlıq / Ailə", "Şəxsi Hədəf"]
- };
- function applyConfigUI() {
- document.getElementById("uiAppTitle").textContent = config.appTitle;
- document.getElementById("statsPanel").classList.toggle("hidden", !config.showStats);
- document.getElementById("templatesPanel").classList.toggle("hidden", !config.showTemplates);
- document.getElementById("amountFieldGroup").classList.toggle("hidden", !config.showAmount);
- document.getElementById("repeatFieldGroup").classList.toggle("hidden", !config.showRepeat);
- document.getElementById("attachmentGroup").classList.toggle("hidden", !config.enableAttachments);
- document.getElementById("checklistGroup").classList.toggle("hidden", !config.enableChecklist);
- document.getElementById("scopeSelectorBox").classList.toggle("hidden", !config.enablePersonalWorkSplit);
- document.getElementById("btnExport").classList.toggle("hidden", !config.showExport);
- const filterCat = document.getElementById("filterCategory");
- filterCat.innerHTML = '<option value="all">Bütün Kateqoriyalar</option>' +
- [...CATEGORIES.work, ...CATEGORIES.personal].map(c => `<option value="${c}">${c}</option>`).join("");
+ function handleLogin() {
+ const input = document.getElementById("password-input").value.trim();
+ const errorEl = document.getElementById("login-error");
+ const savedPass = localStorage.getItem(PASS_KEY);
+ if (!input) {
+ errorEl.innerText = "Zəhmət olmasa parol daxil edin!";
+ errorEl.style.display = "block";
+ return;
  }
- function selectFormScope(scope) {
- formScope = scope;
- document.getElementById("btnScopeWork").className = "scope-btn" + (scope === "work" ? " selected-work" : "");
- document.getElementById("btnScopePersonal").className = "scope-btn" + (scope === "personal" ? " selected-personal" :
-"");
- document.getElementById("clientFieldGroup").classList.toggle("hidden", scope === "personal");
- document.getElementById("vatCalcBar").classList.toggle("hidden", scope === "personal");
- const catSelect = document.getElementById("category");
- catSelect.innerHTML = CATEGORIES[scope].map(c => `<option value="${c}">${c}</option>`).join("");
- const tplList = document.getElementById("tplList");
- const list = scope === "work" ? WORK_TEMPLATES : PERSONAL_TEMPLATES;
- tplList.innerHTML = list.map((t, idx) =>
- `<span class="tpl-chip" onclick="useTemplate('${scope}', ${idx})">${t.label}</span>`
- ).join("");
- }
- function useTemplate(scope, idx) {
- const t = (scope === "work" ? WORK_TEMPLATES : PERSONAL_TEMPLATES)[idx];
- document.getElementById("category").value = t.cat;
- document.getElementById("title").value = t.title;
- document.getElementById("repeat").value = t.rep;
- const now = new Date();
- const target = new Date(now.getFullYear(), now.getMonth(), t.day, 17, 0);
- if (target < now) target.setMonth(target.getMonth() + 1);
- document.getElementById("dueDate").value = target.toISOString().slice(0, 16);
- }
- function calcVAT(mult) {
- const el = document.getElementById("amount");
- const v = parseFloat(el.value);
- if (!isNaN(v)) el.value = (v * mult).toFixed(2);
- }
- function extractVAT() {
- const el = document.getElementById("amount");
- const v = parseFloat(el.value);
- if (!isNaN(v)) {
- const base = v / 1.18;
- const vat = v - base;
- alert(`Əsas məbləğ: ${base.toFixed(2)} AZN\nƏDV (18%): ${vat.toFixed(2)} AZN`);
+ if (!savedPass) {
+ localStorage.setItem(PASS_KEY, btoa(input));
+ openApp();
+ } else if (btoa(input) === savedPass) {
+ openApp();
+ } else {
+ errorEl.innerText = "Parol yanlışdır! Yenidən cəhd edin.";
+ errorEl.style.display = "block";
  }
  }
- function addDraftCheckItem() {
- const inp = document.getElementById("chkInput");
- if (!inp.value.trim()) return;
- draftChecklistItems.push({ text: inp.value.trim(), done: false });
- inp.value = "";
- renderDraftChecklist();
+ function openApp() {
+ document.getElementById("login-screen").style.display = "none";
+ document.getElementById("app-screen").style.display = "block";
+ document.getElementById("password-input").value = "";
+ document.getElementById("login-error").style.display = "none";
+ renderNotes();
  }
- function renderDraftChecklist() {
- document.getElementById("draftChecklist").innerHTML = draftChecklistItems.map((item, i) => `
- <div class="chk-item-draft">
- <span>• ${item.text}</span>
- <button type="button" style="padding:1px 6px; background:#fee2e2; color:#b91c1c;"
-onclick="draftChecklistItems.splice(${i},1);renderDraftChecklist()">x</button>
- </div>
- `).join("");
+ function logout() {
+ document.getElementById("app-screen").style.display = "none";
+ document.getElementById("login-screen").style.display = "block";
  }
- function handleFileSelect(e) {
- const file = e.target.files[0];
- if (!file) return;
- if (file.size > 3 * 1024 * 1024) {
- alert("Fayl ölçüsü maksimum 3MB ola bilər (brauzer yaddaşı üçün).");
- e.target.value = "";
+ function changePassword() {
+ const newPass = prompt("Yeni parolu daxil edin:");
+ if (newPass && newPass.trim().length >= 3) {
+ localStorage.setItem(PASS_KEY, btoa(newPass.trim()));
+ alert("Parol uğurla yeniləndi!");
+ } else if (newPass !== null) {
+ alert("Parol ən azı 3 simvol olmalıdır.");
+ }
+ }
+ function addNote() {
+ const title = document.getElementById("note-title").value.trim();
+ const category = document.getElementById("note-category").value;
+ const content = document.getElementById("note-content").value.trim();
+ const fileInput = document.getElementById("note-file");
+ const file = fileInput.files[0];
+ if (!title && !content && !file) {
+ alert("Zəhmət olmasa qeyd mətni və ya fayl əlavə edin.");
+ return;
+ }
+ if (file) {
+ if (file.size > 2 * 1024 * 1024) {
+ alert("Fayl ölçüsü 2MB-dan böyük olmamalıdır!");
  return;
  }
  const reader = new FileReader();
- reader.onload = function(ev) {
- currentAttachment = {
+ reader.onload = function (e) {
+ saveNoteObject(title, category, content, {
  name: file.name,
  type: file.type,
- dataUrl: ev.target.result
- };
- document.getElementById("filePreviewName").textContent = "Seçildi: " + file.name;
+ data: e.target.result
+ });
  };
  reader.readAsDataURL(file);
- }
- function saveTask(e) {
- e.preventDefault();
- const editId = document.getElementById("editId").value;
- const existing = editId ? tasks.find(t => t.id === editId) : null;
- const taskObj = {
- id: editId || Date.now().toString(),
- scope: formScope,
- client: formScope === "work" ? document.getElementById("clientName").value.trim() : "Şəxsi",
- category: document.getElementById("category").value,
- priority: document.getElementById("priority").value,
- title: document.getElementById("title").value.trim(),
- dueDate: document.getElementById("dueDate").value,
- amount: parseFloat(document.getElementById("amount").value) || 0,
- repeat: document.getElementById("repeat").value,
- note: document.getElementById("note").value.trim(),
- checklist: [...draftChecklistItems],
- attachment: currentAttachment || (existing ? existing.attachment : null),
- done: existing ? existing.done : false,
- pinned: existing ? existing.pinned : false
- };
- if (editId) {
- tasks = tasks.map(t => t.id === editId ? taskObj : t);
  } else {
- tasks.unshift(taskObj);
+ saveNoteObject(title, category, content, null);
  }
- persistAndRender();
- resetForm();
  }
- function resetForm() {
- document.getElementById("taskForm").reset();
- document.getElementById("editId").value = "";
- draftChecklistItems = [];
- currentAttachment = null;
- document.getElementById("filePreviewName").textContent = "";
- renderDraftChecklist();
- selectFormScope(formScope);
+ function saveNoteObject(title, category, content, attachment) {
+ const newNote = {
+ id: Date.now(),
+ title: title || "Başlıqsız Qeyd",
+ category: category,
+ content: content,
+ attachment: attachment,
+ pinned: false,
+ date: new Date().toLocaleString("az-AZ", {
+ day: "2-digit",
+ month: "2-digit",
+ year: "numeric",
+ hour: "2-digit",
+ minute: "2-digit"
+ })
+ };
+ notes.unshift(newNote);
+ persistNotes();
+ document.getElementById("note-title").value = "";
+ document.getElementById("note-content").value = "";
+ document.getElementById("note-file").value = "";
+ renderNotes();
  }
- function toggleDone(id) {
- tasks = tasks.map(t => {
- if (t.id === id) {
- const nextDone = !t.done;
- if (nextDone && t.repeat !== "none") {
- const nextDate = new Date(t.dueDate);
- nextDate.setMonth(nextDate.getMonth() + (t.repeat === "quarterly" ? 3 : 1));
- tasks.unshift({
- ...t,
- id: (Date.now() + 1).toString(),
- dueDate: nextDate.toISOString().slice(0, 16),
- done: false
- });
+ function persistNotes() {
+ try {
+ localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+ } catch (e) {
+ alert("Yaddaş limiti dolub! Köhnə böyük fayllı qeydləri silməyiniz tövsiyə olunur.");
  }
- return { ...t, done: nextDone };
- }
- return t;
- });
- persistAndRender();
  }
  function togglePin(id) {
- tasks = tasks.map(t => t.id === id ? { ...t, pinned: !t.pinned } : t);
- persistAndRender();
+ notes = notes.map(n => n.id === id ? { ...n, pinned: !n.pinned } : n);
+ persistNotes();
+ renderNotes();
  }
- function toggleSubCheck(taskId, idx) {
- tasks = tasks.map(t => {
- if (t.id === taskId && t.checklist[idx]) {
- t.checklist[idx].done = !t.checklist[idx].done;
- }
- return t;
- });
- persistAndRender();
- }
- function editTask(id) {
- const t = tasks.find(x => x.id === id);
- if (!t) return;
- selectFormScope(t.scope || "work");
- document.getElementById("editId").value = t.id;
- document.getElementById("clientName").value = t.client || "";
- document.getElementById("category").value = t.category;
- document.getElementById("priority").value = t.priority;
- document.getElementById("title").value = t.title;
- document.getElementById("dueDate").value = t.dueDate;
- document.getElementById("amount").value = t.amount || "";
- document.getElementById("repeat").value = t.repeat || "none";
- document.getElementById("note").value = t.note || "";
- draftChecklistItems = t.checklist ? [...t.checklist] : [];
- renderDraftChecklist();
- window.scrollTo({ top: 0, behavior: "smooth" });
- }
- function deleteTask(id) {
+ function deleteNote(id) {
  if (confirm("Bu qeydi silmək istədiyinizə əminsiniz?")) {
- tasks = tasks.filter(t => t.id !== id);
- persistAndRender();
+ notes = notes.filter(n => n.id !== id);
+ persistNotes();
+ renderNotes();
  }
  }
- function setScopeFilter(scope, btn) {
- currentScopeFilter = scope;
- document.querySelectorAll(".mode-tab").forEach(b => b.classList.remove("active"));
+ function setFilter(filter, btn) {
+ currentFilter = filter;
+ document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
  btn.classList.add("active");
- if (scope === "work" || scope === "personal") selectFormScope(scope);
- renderTasks();
+ renderNotes();
  }
- function getDaysLeftBadge(dueStr) {
- if (!dueStr) return "";
- const diff = Math.ceil((new Date(dueStr) - new Date()) / (1000 * 60 * 60 * 24));
- if (diff < 0) return `<span class="badge badge-high">Gecikir (${Math.abs(diff)} gün)</span>`;
- if (diff === 0) return `<span class="badge badge-due">Bu gün son gündür!</span>`;
- return `<span class="badge badge-due">Son ${diff} gün</span>`;
- }
- function renderTasks() {
- const q = document.getElementById("searchInput").value.toLowerCase();
- const fCat = document.getElementById("filterCategory").value;
- const fStat = document.getElementById("filterStatus").value;
- const sorted = [...tasks].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
- const filtered = sorted.filter(t => {
- if (currentScopeFilter !== "all" && (t.scope || "work") !== currentScopeFilter) return false;
- if (fCat !== "all" && t.category !== fCat) return false;
- if (fStat === "pending" && t.done) return false;
- if (fStat === "done" && !t.done) return false;
- const hay = `${t.client} ${t.title} ${t.note} ${t.category}`.toLowerCase();
- return hay.includes(q);
+ function renderNotes() {
+ const container = document.getElementById("notes-container");
+ const query = document.getElementById("search-input").value.toLowerCase();
+ let filtered = notes.filter(n => {
+ const matchesCat = currentFilter === "all" || n.category === currentFilter;
+ const matchesQuery =
+ n.title.toLowerCase().includes(query) ||
+ n.content.toLowerCase().includes(query);
+ return matchesCat && matchesQuery;
  });
- document.getElementById("taskList").innerHTML = filtered.map(t => {
- const isPersonal = t.scope === "personal";
- let attHTML = "";
- if (t.attachment) {
- if (t.attachment.type.startsWith("image/")) {
- attHTML = `<div class="attachment-box"><img src="${t.attachment.dataUrl}" onclick="window.open('$
-{t.attachment.dataUrl}')" /><a href="${t.attachment.dataUrl}" download="${t.attachment.name}"> ${t.attachment.name}</a></
-div>`;
+ // Sabitlənmiş (Pin) qeydləri önə gətir
+ filtered.sort((a, b) => Number(b.pinned) - Number(a.pinned));
+ container.innerHTML = "";
+ if (filtered.length === 0) {
+ container.innerHTML = `<p style="color: var(--muted); grid-column: 1/-1; text-align:center; padding:
+30px;">Heç bir qeyd tapılmadı.</p>`;
+ return;
+ }
+ filtered.forEach(note => {
+ const card = document.createElement("div");
+ card.className = "note-card" + (note.pinned ? " pinned" : "");
+ let attachmentHTML = "";
+ if (note.attachment) {
+ if (note.attachment.type.startsWith("image/")) {
+ attachmentHTML = `
+ <div class="note-attachment">
+ <img src="${note.attachment.data}" alt="${note.attachment.name}" />
+ </div>`;
  } else {
- attHTML = `<div class="attachment-box"> <a href="${t.attachment.dataUrl}" download="${t.attachment.name}">$
-{t.attachment.name} (Yüklə)</a></div>`;
+ attachmentHTML = `
+ <div class="note-attachment">
+ <a class="file-chip" href="${note.attachment.data}" download="${note.attachment.name}">
+ ${note.attachment.name} (Yüklə)
+ </a>
+ </div>`;
  }
  }
- const chkHTML = (t.checklist && t.checklist.length) ? `<div class="card-checklist">` +
- t.checklist.map((c, idx) => `<label><input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleSubCheck('$
-{t.id}', ${idx})" /> <span style="${c.done ? 'text-decoration:line-through;color:#94a3b8' : ''}">${c.text}</span></
-label>`).join("") +
- `</div>` : "";
- return `
- <div class="task-card ${isPersonal ? "personal-card" : ""} ${t.done ? "done" : ""} ${t.pinned ? "pinned" : ""}">
- <div class="task-top">
+ const catLabel = note.category === "work" ? " İş" : " Şəxsi";
+ card.innerHTML = `
  <div>
- <div class="badges">
- <span class="badge ${isPersonal ? "badge-personal" : "badge-work"}">${isPersonal ? " Şəxsi" : " İş"}</
-span>
- <span class="badge">${t.category}</span>
- <span class="badge ${t.priority === "Yüksək" ? "badge-high" : ""}">${t.priority}</span>
- ${!t.done ? getDaysLeftBadge(t.dueDate) : '<span class="badge badge-personal">Bitdi</span>'}
- </div>
- <div class="task-title">${t.pinned ? " " : ""}${t.title}</div>
- <div class="task-meta">
- ${!isPersonal && t.client ? ` <strong>${t.client}</strong> • ` : ""}
- ${t.dueDate ? t.dueDate.replace("T", " ") : ""}
- ${t.amount > 0 ? ` • <strong>${t.amount.toFixed(2)} ₼</strong>` : ""}
+ <div class="note-header">
+ <span class="badge ${note.category}">${catLabel}</span>
+ <div class="card-actions">
+ <button class="icon-btn" title="Sabitlə" onclick="togglePin(${note.id})">${note.pinned ? " " :
+" "}</button>
+ <button class="icon-btn delete" title="Sil" onclick="deleteNote(${note.id})"> </button>
  </div>
  </div>
+ <div class="note-title">${escapeHTML(note.title)}</div>
+ <div class="note-body">${escapeHTML(note.content)}</div>
+ ${attachmentHTML}
  </div>
- ${t.note ? `<div class="task-note">${t.note}</div>` : ""}
- ${chkHTML}
- ${attHTML}
- <div class="task-actions">
- <button class="btn-success" onclick="toggleDone('${t.id}')">${t.done ? " Geri al" : " Bitdi"}</button>
- <button class="btn-warning" onclick="togglePin('${t.id}')">${t.pinned ? "Çıxar" : " Sabitlə"}</button>
- <button class="btn-primary" onclick="editTask('${t.id}')"> Düzəliş</button>
- <button class="btn-danger" onclick="deleteTask('${t.id}')"> Sil</button>
- </div>
+ <div class="note-footer">
+ <span> ${note.date}</span>
  </div>
  `;
- }).join("") || "<p style='color:#64748b;font-size:13px;'>Göstəriləcək qeyd tapılmadı.</p>";
- updateStats();
+ container.appendChild(card);
+ });
  }
- function updateStats() {
- document.getElementById("stTotal").textContent = tasks.length;
- document.getElementById("stPending").textContent = tasks.filter(t => !t.done).length;
- const workSum = tasks.filter(t => !t.done && t.scope !== "personal").reduce((s, t) => s + (t.amount || 0), 0);
- const persSum = tasks.filter(t => !t.done && t.scope === "personal").reduce((s, t) => s + (t.amount || 0), 0);
- document.getElementById("stWorkSum").textContent = workSum.toFixed(2) + " ₼";
- document.getElementById("stPersonalSum").textContent = persSum.toFixed(2) + " ₼";
+ function escapeHTML(str) {
+ return str.replace(/[&<>'"]/g, tag => ({
+ '&': '&amp;',
+ '<': '&lt;',
+ '>': '&gt;',
+ "'": '&#39;',
+ '"': '&quot;'
+ }[tag]));
  }
- function persistAndRender() {
- localStorage.setItem("acc_tasks_v2", JSON.stringify(tasks));
- renderTasks();
+ function toggleTheme() {
+ document.body.classList.toggle("dark");
+ const isDark = document.body.classList.contains("dark");
+ localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
  }
- /* Admin Controls */
- function openAdmin() {
- document.getElementById("cfgTitle").value = config.appTitle;
- document.getElementById("cfgStats").checked = config.showStats;
- document.getElementById("cfgTemplates").checked = config.showTemplates;
- document.getElementById("cfgAmount").checked = config.showAmount;
- document.getElementById("cfgRepeat").checked = config.showRepeat;
- document.getElementById("cfgAttachments").checked = config.enableAttachments;
- document.getElementById("cfgSplit").checked = config.enablePersonalWorkSplit;
- document.getElementById("cfgChecklist").checked = config.enableChecklist;
- document.getElementById("cfgSound").checked = config.enableSound;
- document.getElementById("cfgExport").checked = config.showExport;
- document.getElementById("cfgRemoteUrl").value = config.remoteConfigUrl || "";
- document.getElementById("adminModal").classList.add("open");
+ function exportNotes() {
+ const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(notes, null, 2));
+ const dlAnchor = document.createElement("a");
+ dlAnchor.setAttribute("href", dataStr);
+ dlAnchor.setAttribute("download", "qeydler_yedek_" + new Date().toISOString().slice(0, 10) + ".json");
+ document.body.appendChild(dlAnchor);
+ dlAnchor.click();
+ dlAnchor.remove();
  }
- function closeAdmin() { document.getElementById("adminModal").classList.remove("open"); }
- function saveConfig() {
- config = {
- ...config,
- appTitle: document.getElementById("cfgTitle").value,
- showStats: document.getElementById("cfgStats").checked,
- showTemplates: document.getElementById("cfgTemplates").checked,
- showAmount: document.getElementById("cfgAmount").checked,
- showRepeat: document.getElementById("cfgRepeat").checked,
- enableAttachments: document.getElementById("cfgAttachments").checked,
- enablePersonalWorkSplit: document.getElementById("cfgSplit").checked,
- enableChecklist: document.getElementById("cfgChecklist").checked,
- enableSound: document.getElementById("cfgSound").checked,
- showExport: document.getElementById("cfgExport").checked,
- remoteConfigUrl: document.getElementById("cfgRemoteUrl").value.trim()
- };
- localStorage.setItem("acc_config_v2", JSON.stringify(config));
- applyConfigUI();
- closeAdmin();
- }
- function copyConfigJSON() {
- navigator.clipboard.writeText(JSON.stringify(config, null, 2));
- alert("JSON konfiqurasiya kopyalandı!");
- }
- function exportCSV() {
- const rows = [["Növ", "Müştəri/VÖEN", "Kateqoriya", "Başlıq", "Son Tarix", "Məbləğ", "Status"]];
- tasks.forEach(t => rows.push([t.scope, t.client, t.category, t.title, t.dueDate, t.amount, t.done ? "Bitdi" :
-"Gözləyir"]));
- const csv = "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
- const a = document.createElement("a");
- a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
- a.download = "muhasib_hesabat_planlayici.csv";
- a.click();
- }
- function backupJSON() {
- const a = document.createElement("a");
- a.href = URL.createObjectURL(new Blob([JSON.stringify({ config, tasks }, null, 2)], { type: "application/json" }));
- a.download = "planlayici_yedek.json";
- a.click();
- }
- applyConfigUI();
- selectFormScope("work");
- renderTasks();
-</script>
+ </script>
 </body>
 </html>
