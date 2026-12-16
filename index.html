@@ -233,6 +233,76 @@ th{text-transform:uppercase;letter-spacing:.06em}
   .chatcomposer textarea{min-height:42px}
 }
 
+
+/* Chat responsive layout v4 */
+.chatapp{
+  height:min(72vh,760px);
+  min-height:520px;
+  grid-template-columns:280px minmax(0,1fr);
+}
+.chatlist,.chatmain{min-height:0;min-width:0;}
+.chatmain{overflow:hidden;}
+.chatmessages{min-height:0;flex:1 1 0;overscroll-behavior:contain;}
+.chatcomposerbox{flex:0 0 auto;background:var(--card);}
+.chatcomposer textarea{width:100%;}
+@media(max-width:760px){
+  .chatapp{
+    display:flex;
+    flex-direction:column;
+    height: min(78dvh,820px);
+    min-height:560px;
+  }
+  .chatlist{
+    flex:0 0 126px;
+    min-height:126px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+  .chatlisthead{padding:7px 9px;}
+  .chatlisthead .chatnewbtns{display:flex;flex-direction:row;}
+  .chatlisthead .chatnewbtns button{flex:1;}
+  .chatlisthead input{padding:7px 9px;font-size:12px;}
+  .chatlistitems{
+    display:flex;
+    flex-direction:row;
+    overflow-x:auto;
+    overflow-y:hidden;
+    flex:1 1 auto;
+    min-height:0;
+  }
+  .chatroomitem{
+    flex:0 0 132px;
+    width:132px;
+    display:flex;
+    flex-direction:row;
+    text-align:left;
+    padding:7px 9px;
+    gap:7px;
+  }
+  .chatroomitem .chatavatar{margin:0;width:32px;height:32px;flex-basis:32px;}
+  .chatroomname{font-size:11px;}
+  .chatroomlast{display:block;max-width:78px;font-size:10px;}
+  .chatmain{flex:1 1 0;min-height:0;}
+  .chatroomhead{flex:0 0 auto;padding:8px 10px;}
+  .chatroomhead strong{font-size:13px;}
+  .chatmessages{flex:1 1 0;min-height:0;padding:10px;}
+  .chatmsg{max-width:94%;}
+  .chatcomposerbox{flex:0 0 auto;padding:8px;}
+  .chattools{gap:5px;margin-bottom:6px;}
+  .chattools .btn{padding:6px 8px;font-size:11px;}
+  .chatstatus{font-size:10px;}
+  .chatcomposer{gap:6px;}
+  .chatcomposer textarea{min-height:40px;max-height:88px;font-size:13px;}
+  .chatcomposer .btn{min-width:42px;padding:8px;}
+}
+@media(max-width:420px){
+  .chatapp{min-height:520px;height:76dvh;}
+  .chatlist{flex-basis:120px;min-height:120px;}
+  .chatroomitem{flex-basis:116px;width:116px;padding:6px;}
+  .chatroomhead .btn{font-size:10px;padding:6px;}
+  .chatCallStatus{font-size:10px;}
+}
+
 </style>
 </head>
 <body>
