@@ -303,6 +303,19 @@ th{text-transform:uppercase;letter-spacing:.06em}
   .chatCallStatus{font-size:10px;}
 }
 
+
+/* Online / offline indicators */
+.chatroomitem{gap:10px;}
+.chatroomname{display:block;line-height:1.35;margin-bottom:3px;}
+.chatroomlast{display:block;}
+.chatavatarwrap{position:relative;display:inline-flex;flex:0 0 38px;width:38px;height:38px;}
+.chatavatarwrap .chatavatar{width:38px;height:38px;}
+.v2-presence-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8b95a7;border:1.5px solid var(--card);vertical-align:middle;margin-right:5px;flex:0 0 8px;}
+.chatavatarwrap .v2-presence-dot{position:absolute;right:0;bottom:0;margin:0;width:11px;height:11px;border:2px solid var(--card);}
+.v2-presence-dot.online{background:#22c55e;}
+.chatroomitem.active .chatavatarwrap .v2-presence-dot{border-color:#7894ff;}
+@media(max-width:760px){.chatavatarwrap,.chatavatarwrap .chatavatar{width:32px;height:32px;flex-basis:32px;}.chatavatarwrap .v2-presence-dot{width:10px;height:10px;}}
+
 </style>
 </head>
 <body>
@@ -672,10 +685,12 @@ $('sideEmail').textContent=u.email;
 await loadAll();
 await loadChatConversations();
 subscribe();
+startV2Presence();
 page('dashboard');
 }
 
 async function logout(){
+if(v2PresenceChannel){await sb.removeChannel(v2PresenceChannel);v2PresenceChannel=null;}
 if(channel)await sb.removeChannel(channel);
 await sb.auth.signOut();
 user=null;
@@ -903,7 +918,40 @@ toast('Müştəri əlavə edildi');
 
 const CHAT_BUCKET='team-chat-v2-files';
 let v2Conversations=[],v2Profiles=[],activeV2Conversation=null,v2ReplyTo=null,v2VoiceRecorder=null,v2VoiceChunks=[],v2VoiceStream=null;
+let v2PresenceChannel=null,v2OnlineUsers=new Set();
 let v2CallChannel=null,v2Peer=null,v2CallStream=null,v2RemoteStream=null,v2CallRole=null,v2PendingOffer=null,v2CallBusy=false,v2CallPeerId=null,v2IceQueue=[];
+
+function startV2Presence(){
+ if(!sb||!user)return;
+ if(v2PresenceChannel)sb.removeChannel(v2PresenceChannel);
+ v2PresenceChannel=sb.channel('mpro-team-presence',{config:{presence:{key:user.id}}});
+ const refresh=()=>{
+  const state=v2PresenceChannel?.presenceState?.()||{};
+  const ids=new Set(Object.keys(state));
+  v2OnlineUsers=ids;
+  renderChatList();
+  if(activeV2Conversation)renderV2RoomPresence();
+ };
+ v2PresenceChannel.on('presence',{event:'sync'},refresh)
+  .on('presence',{event:'join'},refresh)
+  .on('presence',{event:'leave'},refresh)
+  .subscribe(async status=>{
+   if(status==='SUBSCRIBED'){
+    await v2PresenceChannel.track({user_id:user.id,full_name:profile?.full_name||user.email,online_at:new Date().toISOString()});
+   }
+  });
+}
+function v2OnlineCount(c){return (c?.members||[]).filter(m=>v2OnlineUsers.has(m.user_id)).length;}
+function renderV2RoomPresence(){
+ const c=v2Conversations.find(x=>x.id===activeV2Conversation);if(!c)return;
+ if(c.kind==='group'){
+  $('chatRoomSub').textContent=`Qrup söhbəti · ${v2OnlineCount(c)} aktiv / ${c.members.length} üzv`;
+ }else{
+  const other=(c.members||[]).find(m=>m.user_id!==user.id);
+  const online=!!other&&v2OnlineUsers.has(other.user_id);
+  $('chatRoomSub').innerHTML=`<span class="v2-presence-dot ${online?'online':''}"></span>${online?'Aktivdir':'Aktiv deyil'}`;
+ }
+}
 
 async function loadChatConversations(){
  if(!sb||!user)return;
@@ -937,7 +985,10 @@ function renderChatList(){
  box.innerHTML=rows.length?rows.map(c=>{
   const title=v2ConversationTitle(c),active=c.id===activeV2Conversation;
   const initial=title.trim().charAt(0).toUpperCase()||'M';
-  return `<button class="chatroomitem ${active?'active':''}" onclick="openV2Conversation('${c.id}')"><span class="chatavatar">${esc(initial)}</span><span style="min-width:0"><span class="chatroomname">${esc(title)}</span><span class="chatroomlast">${c.kind==='group'?'Qrup · ': 'Şəxsi · '}${(c.members||[]).length} nəfər</span></span></button>`;
+  const other=c.kind!=='group'?(c.members||[]).find(m=>m.user_id!==user.id):null;
+  const isOnline=!!other&&v2OnlineUsers.has(other.user_id);
+  const status=c.kind==='group'?`Qrup · ${v2OnlineCount(c)} aktiv / ${(c.members||[]).length} nəfər`:(isOnline?'Aktivdir':'Aktiv deyil');
+  return `<button class="chatroomitem ${active?'active':''}" onclick="openV2Conversation('${c.id}')"><span class="chatavatarwrap"><span class="chatavatar">${esc(initial)}</span><i class="v2-presence-dot ${isOnline?'online':''}"></i></span><span style="min-width:0"><span class="chatroomname">${esc(title)}</span><span class="chatroomlast">${status}</span></span></button>`;
  }).join(''):'<div class="empty" style="padding:18px 8px">Söhbət tapılmadı.</div>';
 }
 
@@ -978,7 +1029,7 @@ async function openV2Conversation(id){
  $('chatRoomTitle').textContent=c?v2ConversationTitle(c):'Söhbət';
  $('chatRoomSub').textContent=c?.kind==='group'?'Qrup söhbəti':'Şəxsi yazışma';
  $('chatMemberCount').textContent=c?(c.members.length+' üzv'):'';
- renderChatList();await loadV2Messages(id);
+ renderChatList();renderV2RoomPresence();await loadV2Messages(id);
  await sb.rpc('chat_v2_mark_read',{p_conversation_id:id});
  await openV2CallChannel(id);
 }
